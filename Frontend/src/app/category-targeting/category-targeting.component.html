@@ -1,0 +1,129 @@
+<div class="col-md-12 row" style="padding-left: 3vh;width: 103%;" [ngStyle]="{'padding-top': ioRouterFlag ? '3vh' : '2vh'}">
+  <div class="col-md-6" style="max-height: 80vh;">
+    <div class="col-md-12 listbox" [ngStyle]="{'height': ioRouterFlag ? '88%' : '78%'}">
+      <div class="col-md-12 row input-group mb-3" style="padding-left: 23px;padding-top: 7px;">
+                     
+        <input type="text" class="form-control serach-input" [(ngModel)]="searchText"  (input)="filterTree()"
+        placeholder="Enter search term or select filters">
+       
+    </div>
+   
+    <div class="col-md-12" style="height: 84%;overflow-x: hidden;">
+    <mat-tree [dataSource]="filteredDataSource" [treeControl]="treeControl">
+      <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+        <button
+          style="background-color: transparent !important; opacity: 1; color: transparent !important; cursor: default; border: none;"
+          mat-icon-button></button>
+        <div class="col-md-10 row sp-bt" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="col-md-5" style="flex-grow: 1;">
+            {{node.name}}
+          </div>
+          <div class="col-md-6" style=" display: flex;justify-content: end;">
+            <mat-icon *ngIf="!hiddenIncludeNodes.has(node.id)" (click)="include(node.id)" [id]="'inc-'+node.id"
+              [ngStyle]="{'color': inclusionList.includes(node.id) ? 'green' : '#1A73E8'}"
+              style="color: #1A73E8; cursor: pointer; ">add_circle_outline</mat-icon>&nbsp;
+            <mat-icon (click)="exclude(node.id)" [id]="'exc-'+node.id" style="cursor: pointer;" [ngStyle]="{
+            'color': exclusionList.includes(node.id) ? '#e82f2f' : disabledExcludeNodes.has(node.id) ? '#f96e6e': '#5f6368',
+            'cursor': disabledExcludeNodes.has(node.id) ? 'not-allowed' : 'pointer'
+          }" 
+              [attr.disabled]="disabledExcludeNodes.has(node.id) ? true : null"
+              [style.pointer-events]="disabledExcludeNodes.has(node.id) ? 'none' : 'auto'">not_interested</mat-icon>
+          </div>
+        </div>
+      </mat-tree-node>
+      <mat-tree-node *matTreeNodeDef="let node;when: hasChild" matTreeNodePadding>
+        <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name">
+          <mat-icon class="mat-icon-rtl-mirror">
+            {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+          </mat-icon>
+        </button>
+        <div class="col-md-10 row sp-bt" style="display: flex; justify-content: space-between; align-items: center;"
+          *ngIf="checkHeadNode(node.name, node.id)">
+          <div class="col-md-7" style="flex-grow: 1;">
+            {{node.name}}
+          </div>
+
+          <div class="col-md-4" style=" display: flex;justify-content: end; ">
+            <mat-icon *ngIf="!hiddenIncludeNodes.has(node.id)" (click)="include(node.id)" [id]="'inc-'+node.id"
+              [ngStyle]="{'color': inclusionList.includes(node.id) ? 'green' : '#1A73E8'}"
+              style="color: #1A73E8; cursor: pointer; ">add_circle_outline</mat-icon>&nbsp;
+            <mat-icon (click)="exclude(node.id)" [id]="'exc-'+node.id" style="cursor: pointer;" [ngStyle]="{
+              'color': exclusionList.includes(node.id) ? '#e82f2f' : disabledExcludeNodes.has(node.id) ? '#f96e6e': '#5f6368',
+              'cursor': disabledExcludeNodes.has(node.id) ? 'not-allowed' : 'pointer'
+            }" [style.color]="disabledExcludeNodes.has(node.id) ? '#f96e6e' : '#5f6368'"
+              [attr.disabled]="disabledExcludeNodes.has(node.id) ? true : null"
+              [style.pointer-events]="disabledExcludeNodes.has(node.id) ? 'none' : 'auto'">not_interested</mat-icon>
+          </div>
+        </div>
+        <div class="col-md-10 row sp-bt" style="display: flex; justify-content: space-between; align-items: center;"
+          *ngIf="!checkHeadNode(node.name, node.id)">
+          <div class="col-md-5" style="flex-grow: 1;">
+            {{node.name}}
+          </div>
+          <div class="col-md-6" style=" display: flex;justify-content: end; margin-left:3px">
+            <mat-icon *ngIf="!hiddenIncludeNodes.has(node.id)" (click)="include(node.id)" [id]="'inc-'+node.id"
+              [ngStyle]="{'color': inclusionList.includes(node.id) ? 'green' : '#1A73E8'}"
+              style="color: #1A73E8; cursor: pointer; ">add_circle_outline</mat-icon>&nbsp;
+
+            <mat-icon (click)="exclude(node.id)" [id]="'exc-'+node.id" style="cursor: pointer;" [ngStyle]="{
+              'color': exclusionList.includes(node.id) ? '#e82f2f' : disabledExcludeNodes.has(node.id) ? '#f96e6e': '#5f6368',
+                'cursor': disabledExcludeNodes.has(node.id) ? 'not-allowed' : 'pointer'
+              }" [style.color]="disabledExcludeNodes.has(node.id) ? '#f96e6e' : '#5f6368'"
+              [attr.disabled]="disabledExcludeNodes.has(node.id) ? true : null"
+              [style.pointer-events]="disabledExcludeNodes.has(node.id) ? 'none' : 'auto'">not_interested</mat-icon>
+          </div>
+        </div>
+      </mat-tree-node>
+    </mat-tree>
+    </div>
+  </div>
+  </div>
+  <div class="col-md-6">
+    <div class="inclusion-listbox" [ngStyle]="{'height': ioRouterFlag ? '35vh' : '31vh'}">
+      <div class="col-md-13 row selected-header" style="margin: 0;">
+        <div class="col-md-7" >
+
+          <span style="font-size: 13px;font-weight: 500;">Included ({{inclusionList.length}})</span>
+
+        </div>
+        <div class="col-md-4 ct-end">
+          <a class="clear-all-text" (click)="clearAll('Included')">Clear All </a>
+        </div>
+
+      </div>
+      <div class="col-md-12 listitem">
+        <mat-chip-row  style="margin: 8px  6px;" *ngFor="let inc of inclusionList"  class="mat-chip" (removed)="removeInc(inc)">
+          <div class="col-md-12 row sp-bt">
+            <div class="col-md-10" style="font-size: 11px;display: flex;">
+              {{getDisplayName(inc)}}&nbsp; <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+              >cancel</mat-icon>
+            </div>
+          </div>
+        </mat-chip-row>
+      </div>
+    </div>
+    <div class="exclusion-listbox"[ngStyle]="{'height': ioRouterFlag ? '34vh' : '30vh'}"
+      style="margin-top: 6px;">
+      <div class="col-md-12 row selected-header" style="margin: 0;">
+        <div class="col-md-7">
+          <span  style="font-size: 13px;font-weight: 500;">Excluded ({{exclusionList.length}})</span>
+        </div>
+        <div class="col-md-4 ct-end">
+          <a class="clear-all-text" (click)="clearAll('Excluded')">Clear All </a>
+        </div>
+
+      </div>
+      <div class="col-md-12 listitem" >
+        <mat-chip-row class="mat-chip" style="margin: 8px  6px;" *ngFor="let exc of exclusionList" (removed)="removeExc(exc)">
+          <div class="col-md-12 row sp-bt">
+            <div class="col-md-10 d-flex" style="font-size: 11px;">
+              {{getDisplayName(exc)}}&nbsp; <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+              >cancel</mat-icon>
+            </div>
+          </div>
+        </mat-chip-row>
+      </div>
+    </div>
+  </div>
+
+</div>

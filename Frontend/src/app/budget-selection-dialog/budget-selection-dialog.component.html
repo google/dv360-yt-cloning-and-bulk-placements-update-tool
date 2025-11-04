@@ -1,0 +1,35 @@
+<div class="header accent p-16 p-sm-24" fxLayout="column" fxLayoutAlign="center center">
+    <div mat-dialog-actions align="end">
+        <button mat-button style="font-size: medium;" (click)="onNoClick()">X</button>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="center center">
+        <div class="logo">
+            <h2 style="text-align: center; font-size: x-large; margin-top: -10px">
+                Account Budget Details
+            </h2>
+        </div>
+    </div>
+</div>
+
+<br><br><br><br>
+
+<div class="table-container">
+    <table class="horizontal-vertical-table">
+        <thead>
+            <tr>
+                <th style="font-size: 15px; width: 150px;  background-color: #f4f4f4; border: 1px solid #ddd;"
+                    *ngFor="let horizontalHeader of columnSequence">{{ horizontalHeader }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of accountBudget">
+
+                <td style="float: center">{{ row.name}}</td>
+                <td style="float: center">{{ row.approved_spending_limit_micros + row.total_budget_adjustment}}</td>
+                <td style="float: center">{{ row.budget_spent}}</td>
+                <td style="float: center">{{ row.remaining_account_budget}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

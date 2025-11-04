@@ -1,0 +1,88 @@
+<div class="col-md-12 row pd-tl" style="width: 102%;padding-left: 3vh;"[ngStyle]="{'padding-top': ioRouterFlag ? '3vh' : '1vh'}">
+    <div class="col-md-12 inputs-section" style="padding-left: 16px;">
+        <mat-form-field style="padding-left: 2vh;width: 100%;">
+
+            <input type="text" #val placeholder="Search for locations" aria-label="Number" [formControl]="myControl"
+                #trigger="matAutocompleteTrigger" matInput [matAutocomplete]="auto">
+            <mat-icon matPrefix>search</mat-icon>
+            <mat-autocomplete #auto="matAutocomplete">
+                <ng-container *ngFor="let option of filteredOptions">
+                    <div class="col-md-12 row sp-bt">
+                        <div class="col-md-10">
+
+                            <mat-option>{{option.display_name}}</mat-option>
+
+                        </div>
+                        <div class="col-md-2" style="display: flex;justify-content: end;">
+                            <mat-icon (click)="include(option)" [id]="'inc-'+option.targetingOptionId"
+                                style="color: #5f6368; cursor: pointer;">check</mat-icon>&nbsp;
+                            <mat-icon (click)="exclude(option)" [id]="'exc-'+option.targetingOptionId"
+                                style="color: #5f6368; cursor: pointer;">not_interested</mat-icon>
+                        </div>
+                    </div>
+
+                </ng-container>
+            </mat-autocomplete>
+            <mat-spinner *ngIf="populateFlag" matSuffix [diameter]="18" style="margin-top: 5vh"></mat-spinner>
+        </mat-form-field>
+    </div>
+</div>
+
+
+<div class="col-md-12 row " style="padding-top: 3vh;padding-left: 1vh;width: 102%;">
+
+    <div class="col-md-6" style="height: 71vh;" >
+        <div class="col-md-12 listbox"  style="overflow-x: hidden;" [ngStyle]="{'max-height': ioRouterFlag ? '69vh' : '53vh'}">
+            <div class="col-md-13 row selected-header" style="margin:0">
+                <div class="col-md-9">
+                    <span style="font-size: 13px;font-weight: 500;">Included locations ({{inclusionList.length}})</span>
+                </div>
+                <div class="col-md-3" style="display: flex;justify-content: end;">
+                    <a class="clear-all-text" (click)="clearAll('Included')">Clear</a>
+                </div>
+
+            </div>
+            <div class="col-md-12" style="padding: 11px 0;height: 34px;">
+                <span class="targeting-type-section-label">Region</span>
+            </div>
+            <div class="col-md-12" style="overflow-x: hidden;"[ngStyle]="{'height': ioRouterFlag ? '43vh' : '36vh'}">
+                <mat-chip-row class="mat-chip" *ngFor="let inc of inclusionList" style="margin: 8px  4px;" (removed)="removeInc(inc.targetingOptionId)">
+                    <div class="col-md-12 row sp-bt">
+                        <div class="col-md-10" style="font-size: 11px;display: flex;">
+                            {{inc.display_name}} <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+                            >cancel</mat-icon>
+                        </div>
+                    </div>
+                </mat-chip-row>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6"  style="height: 71vh;">
+        <div class="col-md-12 listbox">
+            <div class="col-md-13 row selected-header" style="margin:0">
+                <div class="col-md-9">
+                    <span style="font-size: 13px;font-weight: 500;">Excluded locations ({{exclusionList.length}})</span>
+                </div>
+                <div class="col-md-3" style="display: flex;justify-content: end;">
+                    <a class="clear-all-text" (click)="clearAll('Excluded')">Clear </a>
+                </div>
+
+            </div>
+            <div class="col-md-12" style="padding: 11px 0;height: 34px;">
+                <span class="targeting-type-section-label">Region</span>
+            </div>
+            <div class="col-md-12" style="overflow-x: hidden;" [ngStyle]="{'height': ioRouterFlag ? '43vh' : '36vh'}">
+                <mat-chip-row class="mat-chip"  *ngFor="let exc of exclusionList"  style="margin: 8px  4px;" (removed)="removeExc(exc.targetingOptionId)">
+                    <div class="col-md-12 row sp-bt">
+                        <div class="col-md-10" style="font-size: 11px;display: flex;">
+                            {{exc.display_name}}  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+                            >cancel</mat-icon>
+                        </div>
+
+                      
+                    </div>
+                </mat-chip-row>
+            </div>
+        </div>
+      </div>
+</div>

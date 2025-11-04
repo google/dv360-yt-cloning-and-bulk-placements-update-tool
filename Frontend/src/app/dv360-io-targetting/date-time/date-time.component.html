@@ -1,0 +1,74 @@
+<div class="col-md-12 row date-time-ui">
+
+  <div class="col-md-12 row selected-header" style="margin:0;align-items: center;">
+
+    <div class="ct-st title d-flex" [ngClass]="ioRouterFlag? 'col-md-6' :'col-md-4'" style="justify-content: start;">
+      Select Day and Time</div>
+
+    <div class="d-flex time-zone-head col-md-3">
+      Time Zone<span style="color: red;">*</span>
+    </div>
+    <div class="ct-st title col-md-3" *ngIf="ioRouterFlag else lineItem"
+      [ngStyle]="{'justify-content': ioRouterFlag ? 'flex-start' : 'end'}">
+      <select class="form-select timezone-select" [(ngModel)]="zone" (change)="onzoneChange($event)">
+        <option value="Local">Local</option>
+        <option value="Advertiser">Advertiser</option>
+      </select>
+    </div>
+
+    <ng-template #lineItem>
+      <div class="col-md-5 ct-st title" style=" justify-content: end; ">
+
+        <ng-select class="timezone-select" style="width:145px;" [items]="filteredOptions" [clearable]="true"
+          placeholder="Search for Zones" [formControl]="myControl" [searchable]="true">
+        </ng-select>
+      </div>
+    </ng-template>
+
+  </div>
+
+  <ng-container [formGroup]="dateTimeForm">
+    <div class="col-md-12 row" [ngStyle]="{'max-height': ioRouterFlag ? '54vh' : '45vh'}"
+      style="margin: 0;overflow-x: hidden;">
+      <div class="col-md-12 row time-labels">
+        <div [ngClass]="ioRouterFlag? 'col-md-2' :'col-md-3'" style="margin: 3px;font-size: 11px;">Day</div>
+        <div [ngClass]="ioRouterFlag? 'col-md-2' :'col-md-3'" style="font-size: 11px;">Start Time</div>
+        <div class="col-md-3" style="padding-left: 0vh;font-size: 11px;">End Time</div>
+      </div>
+      <div formArrayName="items" class="col-md-12 row al-ct" *ngFor="let item of items.controls let i = index;"
+        style="padding-top: 2vh;padding-bottom: 2vh;">
+        <ng-container [formGroupName]="i">
+          <div class="col-md-2" [ngStyle]="{'width': ioRouterFlag ? '19%' : '30%'}">
+            <select class="form-select timezone-select" formControlName="dayOfWeek">
+              <option [value]="day" *ngFor="let day of days">{{day}}</option>
+            </select>
+
+          </div>
+          <div class="col-md-2" [ngStyle]="{'width': ioRouterFlag ? '19%' : '30%'}">
+            <select class="form-select timezone-select" formControlName="startHour">
+              <option [value]="mintm.value" *ngFor="let mintm of mintTimeoption">{{mintm.label}}</option>
+            </select>
+          </div>
+          <div class="col-md-2" [ngStyle]="{'width': ioRouterFlag ? '19%' : '30%'}">
+            <select class="form-select timezone-select" formControlName="endHour">
+              <option [value]="maxtm.value" *ngFor="let maxtm of maxTimeoption">{{maxtm.label}}</option>
+            </select>
+
+          </div>
+          <div class="col-md-1">
+            <mat-icon style="cursor: pointer;color: #7c7b7b;" (click)="removeGroup(i)"
+              title="Click Here to Remove ">delete</mat-icon>
+          </div>
+        </ng-container>
+
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="col-md-12 row add-sgmt">
+    <div class="col-md-5 al-ct" style="color: #1A73E8;font-weight: 500;">
+      <mat-icon style="font-size: 14px;height: 13px;width: 20px;">add_circle_outline</mat-icon>
+      <span (click)="addNewItem()">ADD SEGMENT</span>
+    </div>
+  </div>
+</div>

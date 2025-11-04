@@ -1,0 +1,64 @@
+<div class="header accent p-16 p-sm-24" fxLayout="column">
+    <div fxLayout="row" fxLayoutAlign="center center">
+      <div>
+        <h2 style="text-align: center; padding-top: 20px; font-size: x-large">
+          DV360 - Insertion Order Dashboard
+        </h2>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size: large; text-align: left; font-weight: bold">
+        {{ partnerName }} >> {{ advertiserName }} >> Campaign >> Insertion Order
+      </h3>
+    </div>
+  </div>
+
+  <span style="float: right;"><button mat-raised-button (click)="navigatetoCloneIO()">Clone Existing IO</button></span>
+
+  <div>
+    <div class="table-container" *ngIf="!ioDetailsFlag">
+        <table class="horizontal-vertical-table">
+            <thead>
+                <tr>
+                    <th *ngFor="let column of columnsSequence"
+                        style="font-size: 15px; width: 150px;  background-color: #f4f4f4; border: 1px solid #ddd;">
+                        {{ column }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let index of generateIndexes(tableData.length)">
+                    <td>
+                        {{ tableData[index].insertionOrderId }}
+                    </td>
+                    <td>
+                        {{ tableData[index].displayName }}
+                    </td>
+                    <td>
+                        {{ tableData[index].campaignId }}
+                    </td>
+                    <td *ngIf="tableData[index].entityStatus == 'Active'">
+                        <mat-icon style="color: green;">play_circle_filled</mat-icon>
+                    </td>
+                    <td *ngIf="tableData[index].entityStatus == 'Paused'">
+                        <mat-icon>pause_circle_filled</mat-icon>
+                    </td>
+                    <td *ngIf="tableData[index].entityStatus == 'Draft'">
+                        <mat-icon style="color:#ddd">watch_later</mat-icon>
+                    </td>
+                    <td style="align-items: center;">
+                        <button mat-raised-button ><mat-icon>edit</mat-icon></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="ioDetailsFlag">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <span style="font-size: large;">Fetching Details...</span>
+            <br>
+            <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+        </div>
+    </div>
+  </div>

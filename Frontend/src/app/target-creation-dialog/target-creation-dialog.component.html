@@ -1,0 +1,162 @@
+<div class="col-md-12 row al-ct tar-exc-header">
+    <div class="col-md-9">
+        <span class="tar-inner-text">Target Exclusions</span>
+    </div>
+    <div class="col-md-3 ct-end" style="gap: 1vh;">
+        <div class="col-md-4">
+            <button class="btn-primary btn reset-btn" (click)="onNoClick()" > Cancel</button>
+            </div>
+        <div class="col-md-4">
+        <button class="btn-primary btn" style="width: 100%;" (click)="submitTarget()"> Submit</button>
+    </div>
+    </div>
+</div>
+
+<div
+    class="col-md-12 row io-panel"  style="height: 78vh;" > 
+    <div class="io-panel-left-list col-md-3">
+      <mat-list role="navigation" id="matList" style="margin-left: -2vh;">
+        <mat-list-item class="crsr-point" id="audience" style="height: 43px;padding-left: 31px;" #matitem (click)="openDetailsEditFormDialog('Audience', matitem)">
+        <div class="col-md-12 row">
+            <div class="col-md-2">
+            <mat-icon>list</mat-icon>
+            </div>
+            <div class="col-md-4">Audience List </div>
+            </div>
+          </mat-list-item>     
+        <mat-list-item class="crsr-point" 
+        style="height: 43px;padding-left: 31px;"
+        #matitemplace
+        (click)="openDetailsEditFormDialog('Placements', matitemplace)">
+      <div class="col-md-12 row al-ct">
+      <div class="col-md-2" style="padding-top: 1vh;">
+        <mat-icon>dashboard</mat-icon>
+      </div>
+        <div class="col-md-8"> Placements</div>
+        <div class="col-md-2">
+            <mat-icon>keyboard_arrow_down</mat-icon>
+            </div>
+        </div>
+      </mat-list-item>
+      <mat-list-item class="crsr-point li-item" [id]="'tar' + i" #matitem (click)="openDetailsEditFormDialog(option, matitem,true,matitemplace)" *ngFor="let option of navbarOption; let i = index">
+<div class="col-md-12 row">
+    <div class="col-md-2">
+    <mat-icon *ngIf="option == 'Mobile Apps'">phone_android</mat-icon>
+    <mat-icon *ngIf="option == 'Websites'">image_aspect_ratio</mat-icon>
+    <mat-icon *ngIf="option == 'YouTube Channels'">video_library</mat-icon>
+    <mat-icon *ngIf="option == 'YouTube Videos'">shop</mat-icon>
+    <mat-icon *ngIf="option == 'Mobile Apps Categories'">view_week</mat-icon>
+    </div>
+    <div class="col-md-4" style="font-size: 12px;">{{option}}</div>
+    </div>
+
+</mat-list-item>
+      <mat-list-item class="crsr-point" 
+      style="height: 43px;padding-left: 31px;"
+      #matitemtopic
+      (click)="openDetailsEditFormDialog('Topics', matitemtopic)"
+    >
+    <div class="col-md-12 row">
+        <div class="col-md-2">
+        <mat-icon>folder_open</mat-icon>
+        </div>
+        <div class="col-md-4">Topics</div>
+        </div>
+    </mat-list-item>
+    <mat-list-item class="crsr-point" style="height: 43px;padding-left: 31px;" #matitemkeyword
+    (click)="openDetailsEditFormDialog('Keywords', matitemkeyword)">
+    <div class="col-md-12 row">
+        <div class="col-md-2">
+        <mat-icon>transform</mat-icon>
+        </div>
+        <div class="col-md-4">Keywords</div>
+        </div>
+  </mat-list-item>
+
+      </mat-list>
+    </div>
+    <div class="col-md-9 io-panel-right-list"  style="height: 100%">
+        <ng-container *ngIf="selectedLabel == navbarOption[0]">
+            <app-glistbox 
+              [width]="'98%'"
+              [placeHolder]="'Websites'"
+              [matChipAreaHeight]="'45vh'"
+              [incHeight]="'71vh'"       
+              [targetingData]="targetingData"
+              [excHeight]="'71vh'"         
+              [excTextAreHeight]="'24%'"
+              (listData)="getWebsitelist($event)"
+            ></app-glistbox>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == navbarOption[1]">
+            <app-glistbox 
+              [width]="'98%'"
+              [placeHolder]="'YouTube Channel'"
+              [matChipAreaHeight]="'39vh'"
+              [incHeight]="'71vh'"
+              [youtubeIdLabel]="'channelIds'"    
+              [validIdFlag]="true"
+              [isVaidateBtnDown]="true"
+              [targetingData]="targetingData"
+              [excHeight]="'71vh'"
+              [excTextAreHeight]="'24%'"
+              (listData)="getWebsitelist($event)"
+            ></app-glistbox>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == navbarOption[2]">
+            <app-glistbox 
+              [width]="'98%'"
+              [placeHolder]="'YouTube Videos'"
+              [matChipAreaHeight]="'45vh'"
+              [incHeight]="'71vh'"
+              [targetingData]="targetingData"
+              [excHeight]="'71vh'"
+              [excTextAreHeight]="'24%'"
+              (listData)="getWebsitelist($event)"
+            ></app-glistbox>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == navbarOption[3]">
+            <app-glistbox 
+              [width]="'98%'"
+              [placeHolder]="'Mobile Apps'"
+              [matChipAreaHeight]="'45vh'"
+              [incHeight]="'71vh'"
+              [targetingData]="targetingData"
+              [excHeight]="'71vh'"
+              [excTextAreHeight]="'24%'"
+              (listData)="getWebsitelist($event)"
+            ></app-glistbox>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == 'Keywords'">
+            <app-glistbox 
+              [width]="'98%'"
+              [placeHolder]="'Keywords'"
+              [matChipAreaHeight]="'45vh'"
+              [incHeight]="'71vh'"
+              [targetingData]="targetingData"
+              [excHeight]="'71vh'"
+              [excTextAreHeight]="'24%'"
+              (listData)="getWebsitelist($event)"
+            ></app-glistbox>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == 'Audience'">
+            <div class="col-12 row" style="padding-top: 2vh;">
+            <p-tabView (onChange)="switchHeaders($event);">
+                <p-tabPanel header="AFFINITY">
+                    <app-audience-list [listItems]="affinityList" [height]="'59vh'" [inclusionValues]="inclusionValues" [exlusionValues]="exclusionValues" [placeHolder]="'Enter or search Audience'" (audienceListData)="getAudienceList('affinity',$event)"></app-audience-list>
+                </p-tabPanel>
+                <p-tabPanel header="IN-MARKET">
+                    <app-audience-list [listItems]="inMarketList" [placeHolder]="'Enter or search Audience'" [height]="'59vh'"  [inclusionValues]="inMarinclusionValues" [exlusionValues]="inMarexclusionValues" (audienceListData)="getAudienceList('inmarket',$event)"></app-audience-list>
+                </p-tabPanel>
+            </p-tabView>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == 'Mobile Apps Categories'">
+            <app-audience-list [listItems]="mobileAppCatList" [placeHolder]="'Enter or search Mobile App Categories'" [inclusionValues] ="inclusionValues" [exlusionValues]="exclusionValues" (audienceListData)="getWebsitelist($event)"></app-audience-list>
+
+          </ng-container>
+          <ng-container *ngIf="selectedLabel == 'Topics'">
+            <app-audience-list [listItems]="topicList" [placeHolder]="'Enter or search Topics'" [inclusionValues] ="inclusionValues" [exlusionValues]="exclusionValues" (audienceListData)="getWebsitelist($event)"></app-audience-list>
+
+          </ng-container>        
+    </div>

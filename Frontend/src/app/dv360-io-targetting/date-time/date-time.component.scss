@@ -1,0 +1,73 @@
+/*
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a73e8 !important;
+  cursor: pointer;
+ 
+}
+.timezone-select{
+  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.25);
+}
+.time-zone-head{
+  justify-content: end;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 11px;
+    line-height: 50px;
+}
+.time-zone-text {
+  display: flex;
+  justify-content: end;
+}
+.title {
+  font-style: normal;
+    font-weight: 700;
+  font-size: 14px;
+}
+:host::ng-deep {
+  .mat-mdc-select-trigger {
+    top: 8px;
+  }
+}
+.date-time-ui {
+  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  box-shadow: none;
+  margin: 28px 0px 0px 0px;
+}
+.selected-header{
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  border-bottom: 1px solid #dadce0;
+  min-height: 48px;
+}
+.add-sgmt{
+  padding-left: 4vh;
+  padding-bottom: 2vh;
+  padding-top: 2vh;
+  cursor: pointer;
+}
+.time-labels{
+  gap: 5vh;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  padding-top: 3vh;
+}

@@ -1,0 +1,163 @@
+/*
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+.header {
+  background: rgb(100, 160, 244);
+  color: black;
+  padding: 10px;
+  text-align: center;
+  height: 102px;
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    padding-left: 4px;
+    padding-top: 20px;
+  }
+}
+
+.table-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.horizontal-vertical-table {
+  width: 80%;
+  border-collapse: collapse;
+}
+
+.horizontal-vertical-table th,
+.horizontal-vertical-table td {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.modal-content {
+  background-color: rgb(255, 255, 255);
+}
+
+.modal.show {
+  display: block;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.search-container {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.table-container {
+  padding-left: 0vh;
+  margin: 9px;
+  height: 69vh;
+  width: 99%;
+  border-radius: 7px;
+  padding-top: 2vh;
+  background: #fff;
+  filter: drop-shadow(0px 9px 30px rgba(0, 0, 0, 0.30));
+}
+
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 50%;
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+.form-control:focus {
+  box-shadow: none !important;
+  border-color: black !important;
+}
+
+.form-control {
+  border: 1px solid #babfc7;
+}
+
+.unset {
+  width: unset;
+}
+
+.btn-warning {
+  background: #fdd663;
+}
+
+.btn-info {
+  background: none;
+  color: #1a73e8;
+  border: 1px solid #1a73e8;
+}
+
+.grid-cell-centered {
+  text-align: center;
+}
+
+.dropdown-item {
+  cursor: pointer;
+}
+
+.offcanvas.offcanvas-end {
+  width: 100vh !important;
+}
+
+.p-1 {
+  padding: 0.22rem !important;
+  padding-top: 6px !important;
+}
+
+a {
+  color: #1a73e8;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-icon {
+  line-height: 21px;
+  font-size: 18px;
+  height: 20px;
+}
+
+:host::ng-deep {
+  .ag-header-cell-label {
+    justify-content: center !important;
+  }
+
+  .ag-header-cell-text {
+    text-align: center !important;
+  }
+
+  .ag-header-cell-label .ag-header-cell-text {
+    width: 100%;
+  }
+
+  .ag-header-cell-label .ag-header-cell-sort-order,
+  .ag-header-cell-label .ag-header-icon {
+    display: none;
+  }
+}

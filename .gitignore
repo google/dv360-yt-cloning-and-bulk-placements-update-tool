@@ -1,0 +1,34 @@
+# Ignore sensitive deployment config files
+Backend/app.yaml
+Cloudrun-Service/env.yaml
+# Ignore Angular build files
+Frontend/dist/
+Frontend/node_modules/
+
+# Ignore Flask build files
+**/__pycache__/
+Backend/__pycache__/
+Backend/.idea/
+Backend/venv/
+Backend/testingEnv/
+Backend/dist
+
+
+# Ignore backend files
+Backend/Web_Client_secret.json
+Backend/get_ref_tk2.py
+Backend/test_ing.py
+Backend/routes/json.py
+Backend/payload*
+Backend/colossus/*
+Backend/plx/*
+Backend/new.py
+Backend/retrieve.py
+
+# Ignore Environment variable
+**/.env
+
+# Ignoring idea files
+.idea/
+**/.idea/
+Backend/env/*

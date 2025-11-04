@@ -1,0 +1,126 @@
+<div class="main-ui" style="overflow-x: hidden">
+  <div class="row col-md-12 page-header" fxLayout="column">
+    <div style="font-size: 16px;" class="col-md-8 label-header">
+      <span class="p-1">LineItems, AdGroups and Ads</span>
+    </div>
+    <div class="col-md-4 ct-end d-flex gap-2">
+      <button type="button" title="Go to Home" (click)="navigateToDashboard()" style="display: flex; font-size: 14px; margin-right: 8px;" class="btn btn-primary unset">Home&nbsp;</button>
+      <button type="button" [disabled]="!isStreamAPIDone || !treeResponse.length" style="display: flex; font-size: 14px;" (click)="onClickGenerateSDF()" class="btn btn-primary unset">Generate SDF&nbsp;</button>
+    </div>
+  </div>
+  
+  <div class="row col-md-12 breadcrumbs">
+    {{ partnerName }} > {{ advertiserName }} > {{newCampaignName}} > {{newIOName}}> Lineitems, Adgroups and Ads
+  
+  </div>
+  
+  <div class="col-md-12 row tree-ui" *ngIf="isAPICallDone" style="height: 83%;width: 101%;">
+  
+    <div class="left-panel" [ngClass]="opened ? 'col-md-4' : 'col-md-1'" [ngStyle]="{ width: opened ? '' : '5%'}">
+      <div class="col-md-12 row ct-end" style="margin: 0px;padding-top: 2vh;">
+        <div class="d-flex" style="padding-left: 0px;color:#1A73E8 ;" [ngClass]="opened ? 'col-md-8' : 'col-md-12'">
+          <mat-icon (click)="opened =!opened" style="cursor: pointer;padding: 5px 5px">menu</mat-icon>
+        </div>
+        <div class="col-md-4 d-flex ct-end add-line" *ngIf="opened" style="cursor: pointer;" (click)="addLineItem()">
+          <mat-icon style="font-size: 16px;">add</mat-icon>Add LineItems
+        </div>
+      </div>
+      <div class="col-md-12 mat-tree-nav" id="mat-tree" [ngClass]="opened ? 'scroll' : 'non-scroll'">
+        <mat-tree [dataSource]="dataSource" [ngStyle]="{'visibility':opened?'':'hidden'}" [treeControl]="treeControl" class="example-tree">
+          <mat-tree-node #mtne *matTreeNodeDef="let node" matTreeNodeToggle style="height:100% !important;width: 100%;">
+            <div #matnode *ngIf="node.children && node.children.length == 0 && checkLineItem(node.name, node.id)"
+              style="padding-left: 34px" class="col-md-12 mat-tree-node" (click)="openDetailsEditFormDialog(node.name, node.id,undefined,node,mtne)">
+              <div class="col-md-10">
+                <span class="text-mainhead crsr-point"
+                  [ngStyle]="{'color': (invalidItems && invalidItems.length > 0 && invalidItems.includes(node.id)) ? 'red' : ''}">{{node.name}}</span>
+              </div>
+              <div class="col-md-2 ct-st" style="padding-left: 18px;">
+                <mat-icon class="crsr-point" matTooltip="Click Here to Add AddGroup"
+                  (click)="addAdGroupOrAd(node.id, node.name,node)">add</mat-icon>
+                <mat-icon class="crsr-point dlt-icn-clr" matTooltip="Click Here to Delete Line Item"
+                  (click)="deleteTheSelectedField(node.id, node.name,node)">delete_forever</mat-icon>
+              </div>
+            </div>
+            <div #matnode *ngIf="node.children && node.children.length == 0 && !checkLineItem(node.name, node.id)" style="padding-left: 34px" class="col-md-12 mat-tree-node focuscolor" (click)="openDetailsEditFormDialog(node.name, node.id,undefined,node,mtne)">
+              <div class="col-md-10">
+                <span class="text-subhead crsr-point"
+                  [ngStyle]="{'color': (invalidItems && invalidItems.length > 0 && invalidItems.includes(node.id)) ? 'red' : ''}">{{node.name}}</span>
+              </div>
+              <div class="col-md-2 ct-start" style="padding-left: 11px;">
+                <mat-icon class="crsr-point" matTooltip="Click Here to Add AdGroup"
+                  (click)="addAdGroupOrAd(node.id, node.name,node)">add</mat-icon>
+                <mat-icon class="crsr-point dlt-icn-clr" matTooltip="Click Here to Delete Line Item"
+                  (click)="deleteTheSelectedField(node.id, node.name,node)">delete_forever</mat-icon>
+              </div>
+            </div>
+            <div #matnode *ngIf="!node.children" class="col-md-12 mat-tree-node focuscolor" style="padding-top: 12px;width: 98%;" (click)="openDetailsEditFormDialog(node.name, node.id,matnode,node,mtne)">
+              <div class="col-md-10">
+                <span class="text-subhead crsr-point"
+                  [ngStyle]="{'color': (invalidItems && invalidItems.length > 0 && invalidItems.includes(node.id)) ? 'red' : ''}">{{node.name}}</span>
+              </div>
+              <div class="col-md-2 ct-st" style="padding-left: 18px;">
+                <mat-icon class="crsr-point dlt-icn-clr" matTooltip="Click Here to Delete Adds"
+                  (click)="deleteTheSelectedField(node.id, node.name,node)">delete_forever</mat-icon>
+              </div>
+            </div>
+          </mat-tree-node>
+          <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+            <div #matnode class="mat-tree-node focuscolor col-md-12" (click)="openDetailsEditFormDialog(node.name, node.id,matnode,node)">
+              <div class="col-md-2 first_wid">
+                <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name">
+                  <mat-icon class="mat-icon-rtl-mirror">
+                    {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                  </mat-icon>
+                </button>
+              </div>
+              <div class="col-md-9">
+                <span class="text-mainhead crsr-point"
+                  [ngStyle]="{'color': (invalidItems && invalidItems.length > 0 && invalidItems.includes(node.id)) ? 'red' : ''}">{{node.name}}</span>
+              </div>&nbsp;
+              <div *ngIf="checkLineItem(node.name, node.id)" class="col-md-2" style=" padding-left: 11px;">
+                <mat-icon class="crsr-point" matTooltip="Click Here to Add AdGroup"
+                  (click)="addAdGroupOrAd(node.id, node.name,node)">add</mat-icon>
+                <mat-icon class="crsr-point dlt-icn-clr" matTooltip="Click Here to remove Lineitem" (click)="deleteTheSelectedField(node.id, node.name,node)">delete_forever</mat-icon>
+              </div>
+              <div *ngIf="!checkLineItem(node.name, node.id)" class="col-md-2" style=" padding-left: 11px;">
+                <mat-icon class="crsr-point" matTooltip="Click Here to Add Ads"
+                  (click)="addAdGroupOrAd(node.id, node.name,node)">add</mat-icon>
+                <mat-icon class="crsr-point dlt-icn-clr" matTooltip="Click Here to remove AdGroup" (click)="deleteTheSelectedField(node.id, node.name,node)">delete_forever</mat-icon>
+              </div>
+            </div>
+            <div class="add-group" [class.example-tree-invisible]="!treeControl.isExpanded(node)" role="group"
+              style="padding-left: 0px;padding-top: 0px;">
+              <ng-container matTreeNodeOutlet></ng-container>
+            </div>
+          </mat-nested-tree-node>
+        </mat-tree>
+      </div>
+    </div>
+    <div class="col-md-8 right-panel" *ngIf="formEnable" [ngClass]="opened ? 'col-md-8' : 'col-md-11'" [ngStyle]="{ width: opened ? '63%' : '90%' }">
+      <app-details-edit-form [data]="formData" [treeIndex]="treeIndex" (adgrplimitcheck)="checklimit($event)"
+        (setName)="getName($event)"></app-details-edit-form>
+    </div>
+  </div>
+  <div class="loading-indicator" *ngIf="loader">
+    <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+  </div>
+
+  <div *ngIf="showNoAdsPopup" class="popup-overlay">
+    <div class="popup-content">
+      <div style="margin-bottom: 16px;">
+        There are no ads setup for the following Ad Groups:
+        <ul>
+          <li *ngFor="let name of noAdsAdGroupNames"><b>{{ name }}</b></li>
+        </ul>
+        Do you want to continue?
+      </div>
+      <div style="margin-bottom: 10px; color: #555; font-size: 12px;">
+        <b>Note:</b> Before uploading the SDF files, extract the zip file and upload all the files at once.
+      </div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary unset" style="font-size: 13px; padding: 4px 12px;" (click)="onContinueNoAds()">Continue</button>
+        <button mat-button style="font-size: 13px; padding: 4px 12px;" (click)="onCancelNoAds()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

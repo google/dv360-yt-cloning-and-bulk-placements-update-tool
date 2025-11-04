@@ -1,0 +1,403 @@
+<div class="main-ui" style="overflow-x: hidden">
+  <div class="row col-md-12 page-header" fxLayout="column">
+    <div style="font-size: 16px" class="col-md-10 label-header">
+      <span class="p-1">Bulk Placements Targeting- YouTube Channels</span>
+    </div>
+    <div class="col-md-2 ct-end">
+      <button
+        type="button"
+        title="Home"
+        (click)="navigateToDashboard()"
+        style="display: flex; font-size: 14px; margin-right: 10px"
+        class="btn btn-primary unset"
+      >
+        Home&nbsp;
+      </button>
+      <button
+        type="button"
+        title="{{
+          !exclusionListLoaded
+            ? 'Exclusion Data is still loading'
+            : 'Generate & Upload SDF'
+        }}"
+        (click)="generateAndUpload()"
+        style="display: flex; font-size: 14px"
+        class="btn btn-primary unset"
+        [disabled]="finalSelectedData.length == 0 || !exclusionListLoaded"
+      >
+        Generate & Upload SDF&nbsp;
+      </button>
+    </div>
+  </div>
+
+  <div class="row col-md-12 breadcrumbs">
+    {{ partnerName }} > {{ advertiserName }} > {{ campaignName }} > Bulk
+    Placements Targeting- YouTube Channels
+  </div>
+
+  <div class="page-container">
+    <div class="outer-container row col-md-12">
+      <div
+        class="col-md-6"
+        style="
+          justify-content: start;
+          padding-top: 2vh;
+          padding-bottom: 1vh;
+          padding-left: 3vh;
+          margin: 0;
+        "
+      >
+        <div class="col-md-12" style="margin-bottom: 20px">
+          <label for="displayName" style="font-size: 13px; font-weight: bold">
+            Insertion Order
+          </label>
+          <span style="color: red">*</span>
+          <div
+            style="
+              padding-top: 2vh;
+              border: 1px solid #ccc;
+              padding: 5px;
+              border-radius: 5px;
+              width: 100%;
+              display: inline-block;
+            "
+          >
+            <mat-select
+              [(ngModel)]="insertionOrder"
+              (selectionChange)="onIoChange($event.value)"
+              [placeholder]="
+                insertionOrders.length > 0
+                  ? 'Select the insertion order'
+                  : 'No Insertion Orders Found'
+              "
+              style="width: 100%; font-size: 14px"
+            >
+              <mat-option
+                *ngFor="let io of filteredInsertionOrders$ | async"
+                [value]="io"
+              >
+                <div
+                  style="display: flex; align-items: center; font-size: 14px"
+                >
+                  <span>({{ io.insertionOrderId }}) {{ io.displayName }}</span>
+                </div>
+              </mat-option>
+            </mat-select>
+          </div>
+          <div
+            *ngIf="!ioListFlag && insertionOrders.length === 0"
+            style="color: red; font-size: 12px; margin-top: 5px"
+          >
+            There are no Insertion Orders available, please check your campaign.
+          </div>
+        </div>
+
+        <div class="col-md-12" *ngIf="showAdGrpDropdown">
+          <label style="font-size: 13px; font-weight: bold">
+            Select Line Items
+            <span *ngIf="selectedLineItemIds?.length !== undefined" style="font-weight: normal;">
+              ({{ selectedLineItemIds.length }})
+            </span>
+          </label>
+          <span style="color: red">*</span>
+          <div
+            style="
+              padding-top: 2vh;
+              border: 1px solid #ccc;
+              padding: 5px;
+              border-radius: 5px;
+              width: 100%;
+              display: inline-block;
+            "
+          >
+            <mat-select
+              [(ngModel)]="selectedLineItemIds"
+              (selectionChange)="onLineItemChange($event.value)"
+              (closed)="onLineItemDropdownClose()"
+              multiple
+              [placeholder]="
+                lineItems.length > 0
+                  ? 'Select the Line Items'
+                  : 'No Line Items Found'
+              "
+              style="width: 100%; font-size: 14px"
+            >
+              <div style="display: flex; align-items: center; padding: 5px">
+                <label
+                  style="
+                    display: flex;
+                    align-items: center;
+                    cursor: pointer;
+                    width: 100%;
+                  "
+                >
+                  <mat-checkbox
+                    [(ngModel)]="selectAllLineItemsChecked"
+                    (change)="toggleSelectAllLineItems($event)"
+                  >
+                    Select All
+                  </mat-checkbox>
+                </label>
+              </div>
+              <mat-option
+                *ngFor="let lineItem of lineItems"
+                [value]="lineItem.lineItemId"
+              >
+                <div
+                  style="display: flex; align-items: center; font-size: 14px"
+                >
+                  <span
+                    >({{ lineItem.lineItemId }})
+                    {{ lineItem.lineItemName }}</span
+                  >
+                </div>
+              </mat-option>
+            </mat-select>
+          </div>
+          <div
+            *ngIf="lineItems.length === 0"
+            style="color: red; font-size: 12px; margin-top: 5px"
+          >
+            There are no Line Items available for the selected Insertion Order,
+            please select different Insertion Order.
+          </div>
+        </div>
+
+        <div
+          class="col-md-12"
+          *ngIf="selectedLineItemIds.length > 0"
+          style="margin-top: 20px"
+        >
+          <label style="font-size: 13px; font-weight: bold">
+            Select Ad Groups
+            <span *ngIf="selectedAdGrps?.length !== undefined" style="font-weight: normal;">
+              ({{ selectedAdGrps.length }})
+            </span>
+          </label>
+          <span style="color: red">*</span>
+          <div
+            style="
+              padding-top: 2vh;
+              border: 1px solid #ccc;
+              padding: 5px;
+              border-radius: 5px;
+              width: 100%;
+              display: inline-block;
+            "
+          >
+            <mat-select
+              [(ngModel)]="selectedAdGrps"
+              (selectionChange)="onSelectionChange($event)"
+              multiple
+              [placeholder]="
+                loadedAdGrps.length > 0
+                  ? 'Select the Ad Groups'
+                  : 'No Ad Groups Found'
+              "
+              style="width: 100%; font-size: 14px"
+            >
+              <div style="display: flex; align-items: center; padding: 5px">
+                <label
+                  style="
+                    display: flex;
+                    align-items: center;
+                    cursor: pointer;
+                    width: 100%;
+                  "
+                >
+                  <mat-checkbox
+                    [(ngModel)]="selectAllChecked"
+                    (change)="toggleSelectAll($event)"
+                  >
+                    Select All
+                  </mat-checkbox>
+                </label>
+              </div>
+              <mat-option *ngFor="let adGrp of loadedAdGrps" [value]="adGrp">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    font-size: 14px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                >
+                  <span>({{ adGrp.adGroupId }}) {{ adGrp.displayName }}</span>
+                </div>
+              </mat-option>
+            </mat-select>
+          </div>
+          <div
+            *ngIf="loadedAdGrps.length === 0"
+            style="color: red; font-size: 12px; margin-top: 5px"
+          >
+            There are no Ad Groups available for the selected Line Items, please
+            select different Line Items.
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 20px;
+            font-size: 13px;
+            color: #555;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+          "
+        >
+          <strong>Guidelines for Updating YouTube Channel Placements:</strong>
+          <ul style="margin: 0; padding-left: 20px">
+            <li>
+              Users can choose multiple Line Items (LI) and corresponding
+              AdGroups to update YouTube channel or YouTube video placements.
+            </li>
+            <li>
+              The new list pasted in the Placements Input will
+              <strong>REPLACE</strong> all existing YouTube channels or YouTube
+              videos, so be careful when updating the list.
+            </li>
+            <li>
+              If the same AdGroup has multiple channel/video lists over time,
+              the <strong>MOST RECENT ONE</strong> will overwrite all previous
+              lists for that AdGroup.
+            </li>
+            <li>
+              Users can change the AdGroup selection and paste a different
+              YouTube channel/video list for each selected AdGroup.
+            </li>
+            <li>
+              Please ensure that the combined total of YouTube channels and
+              videos entered by the user does not exceed
+              <strong>19,500</strong>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row col-md-6">
+        <div class="col-md-12">
+          <app-bulk-placement-listbox
+            [width]="'98%'"
+            [matChipAreaHeight]="'39vh'"
+            [incHeight]="'68vh'"
+            [maxLimit]="19500"
+            [targetingData]="targetingData"
+            [isTextAreaVisible]="selectedAdGrps?.length > 0 ? false : true"
+            [limitChecker]="true"
+            [resetFlag]="resetFlag"
+            (listData)="getWebsiteList($event)"
+            (clearType)="onClearCurrentType($event)"
+            (clearAllTypes)="onClearAllTypes()"
+          ></app-bulk-placement-listbox>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="ioListFlag && isGeneratingAndUploading" class="custom-loader-backdrop">
+    <div class="custom-loader-content">
+      <div class="custom-loader-message">
+        <span style="font-size: 14px; font-weight: 500; color: #333;">
+          <strong>Generating and Uploading SDFs.</strong><br> This may take few minutes to complete, Please wait...
+        </span>
+      </div>
+      <mat-progress-bar mode="indeterminate" color="primary" style="width: 300px; margin-top: 24px;"></mat-progress-bar>
+    </div>
+  </div>
+
+  <div class="loading-indicator" *ngIf="ioListFlag && !isGeneratingAndUploading">
+    <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+  </div>
+
+  <div
+    *ngIf="showStatusPopup"
+    class="custom-status-popup-backdrop"
+    style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(78, 78, 78, 0.45);
+      z-index: 1040;
+    "
+  >
+    <div
+      class="custom-status-popup"
+      style="
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 520px;
+        max-width: 700px;
+        width: 60vw;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+        padding: 32px 36px 24px 36px;
+        z-index: 1050;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      "
+    >
+      <div
+        style="
+          width: 100%;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #e0e0e0;
+          margin-bottom: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <span
+          [ngClass]="{
+            'text-success': statusPopupTitle === 'Successful!',
+            'text-warning': statusPopupTitle === 'Inprogress!',
+            'text-danger': statusPopupTitle === 'Unsuccessful!'
+          }"
+          style="font-size: 18px; font-weight: 700"
+        >
+          {{ statusPopupTitle }}
+        </span>
+      </div>
+      <div
+        style="
+          width: 100%;
+          text-align: left;
+          font-size: 13px;
+          color: #333;
+          margin-bottom: 24px;
+        "
+      >
+        <span *ngIf="statusPopupTitle === 'Successful!'"
+              [innerHTML]="statusPopupMessage"></span>
+        <span *ngIf="statusPopupTitle === 'Inprogress!'"
+              [innerHTML]="statusPopupMessage"></span>
+        <span *ngIf="statusPopupTitle === 'Unsuccessful!'"
+              [innerHTML]="statusPopupMessage"></span>
+      </div>
+      <div style="width: 100%; display: flex; justify-content: flex-end">
+        <button
+          type="button"
+          class="btn btn-primary"
+          style="
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 32px;
+            border-radius: 6px;
+          "
+          (click)="closeStatusPopup()"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

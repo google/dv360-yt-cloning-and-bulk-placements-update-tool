@@ -1,0 +1,647 @@
+<div *ngIf="(itemlevel == 2 || itemlevel == 1)" class="col-md-12 row" style="width: 103%;">
+    <div class="col-md-12">
+        <mat-tab-group style="height: 82vh;" [selectedIndex]="selectedTabIndex"
+            (selectedTabChange)="tabChange($event, 'lineItem')">
+            <mat-tab label="Setup details">
+
+                <div style="width: 100%;max-height: 60vh;">
+                    <div style="overflow-x: auto;">
+                        <ng-container *ngIf="itemlevel == 1" style="padding-top:3vh;">
+                            <form [formGroup]="lineItemForm" (ngSubmit)="lineFormSubmit()">
+                                <div class="row col-md-12" style="margin:0">
+                                    <div class="col-md-12">
+                                        <label style="font-size: 13px; font-weight: bold">Line Item Name</label><span
+                                            style="color: red">*</span>
+                                        <input style="font-size: 15px;" class="form-control formStyle"
+                                            placeholder="Enter Line Item Name" formControlName="name" maxlength="256"
+                                            required>
+                                        <div class="invalid-feedback"
+                                            *ngIf="lineItemForm.get('name').hasError('required')">
+                                            Name is required
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="lineItemForm.get('name').hasError('duplicate')">
+                                            Line Item Name already exists
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12" style="padding-top:3vh;margin:0;">
+                                    <div class="col-md-4">
+                                        <label style="font-size: 13px; font-weight: bold">Line Item Status</label><span
+                                            style="color: red">*</span>
+                                        <select style="font-size: 15px;" class="form-select formStyle"
+                                            formControlName="status" required>
+                                            <option *ngFor="let type of lineItemStatus" [value]="type">
+                                                {{ type }}
+                                            </option>
+                                        </select>
+                                        <div class="invalid-feedback"
+                                            *ngIf="lineItemForm.get('status').hasError('required')">
+                                            Status is required
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label style="font-size: 13px; font-weight: bold">Line Item Type</label><span
+                                            style="color: red">*</span>
+                                        <select style="font-size: 15px;" class="form-select formStyle"
+                                            formControlName="lineItemType" required>
+                                            <option *ngFor="let type of lineItemTypeList" [value]="type"
+                                                [disabled]="type != 'TrueView'">
+                                                {{ type }}
+                                            </option>
+                                        </select>
+                                        <div class="invalid-feedback"
+                                            *ngIf="lineItemForm.get('lineItemType').hasError('required')">
+                                            Type is required
+                                        </div>
+
+
+
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label style="font-size: 13px; font-weight: bold">Line Item Sub
+                                            Type</label><span style="color: red">*</span>
+                                        <select style="font-size: 15px;" class="form-select formStyle"
+                                            formControlName="lineItemSubType" (change)="onChangeLineItemSubType()"
+                                            required>
+                                            <option *ngFor="let type of lineItemSubTypeList" [value]="type">
+                                                {{ type }}
+                                            </option>
+                                        </select>
+                                        <div class="invalid-feedback"
+                                            *ngIf="lineItemForm.get('lineItemSubType').hasError('required')">
+                                            Subtype is required
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <ng-container>
+                                    <div class="row col-md-12" style="padding-top:3vh;margin:0;">
+                                        <div class="col-md-4"
+                                            *ngIf="lineItemForm.get('lineItemSubType').value == lineItemSubTypeList[1] || lineItemForm.get('lineItemSubType').value == lineItemSubTypeList[2]"
+                                            style="padding-top:12px;padding-left:1px">
+                                            <mat-checkbox (change)="onMFAChange($event.checked)"
+                                                [checked]="multiFormatVal"
+                                                [disabled]="lineItemForm.get('lineItemSubType').value == 'Reach'">Multi-Format
+                                                Ads</mat-checkbox>
+                                        </div>
+                                        <div *ngIf="lineItemForm.get('lineItemSubType').value == 'Reach' && multiFormatVal"
+                                            class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">Ads Format</label><span
+                                                style="color: red">*</span>
+                                            <mat-select class="form-select formStyle" [formControl]="adsFormatControl"
+                                                style="font-size: 15px;" multiple placeholder="select the ad format"
+                                                required (selectionChange)="onAdsFormatChange()">
+                                                <mat-option *ngFor="let type of adsFormatList" [value]="type"
+                                                    [disabled]="isOptionDisabled(type)">
+                                                    <div class="option-text"
+                                                        [ngClass]="{'greyed-out': isOptionDisabled(type)}">
+                                                        <span>{{ type }}</span>
+                                                    </div>
+                                                </mat-option>
+                                            </mat-select>
+
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('adsFormat').hasError('required')">
+                                                Ads Format is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <div>
+
+                                </div>
+                                <div class="row col-md-12" style="padding-top:3vh;margin:0;">
+                                    <div class="col-md-4" style="padding-top:16px;padding-left:0px">
+                                        <mat-checkbox [checked]="dateToggleCheck" (change)="toggle($event.checked)">Same
+                                            as Insertion Order</mat-checkbox>
+                                    </div>
+                                    <ng-container *ngIf="!dateToggleCheck">
+                                        <div class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">Start Date</label><span
+                                                style="color: red">*</span>
+
+
+                                            <input type="date" class="form-control formStyle"
+                                                formControlName="startDate" placeholder="Start Date" id="birthday"
+                                                name="birthday" required />
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('startDate')?.hasError('required')">
+                                                Start date is required
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('startDate')?.hasError('startDateInvalid')">
+                                                Start date is before today
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('startDate')?.hasError('startAfterEnd')">
+                                                Start date is after end date
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">End Date</label><span
+                                                style="color: red">*</span>
+
+
+                                            <input type="date" class="form-control formStyle" formControlName="endDate"
+                                                placeholder="End Date" id="birthday" name="birthday" required />
+
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('endDate')?.hasError('required')">
+                                                End date is required
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('endDate')?.hasError('endBeforeStart')">
+                                                End date is before start date
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                                <div class="row col-md-12" style="padding-top:3vh;margin:0;">
+                                    <ng-container>
+                                        <div class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">Pacing
+                                                Options</label><span style="color: red">*</span>
+                                            <select style="font-size: 15px;" class="form-select formStyle"
+                                                formControlName="pacingPeriod" required>
+                                                <option *ngFor="let option of pacingOptionsList" [value]="option">
+                                                    {{ option }}
+                                                </option>
+                                            </select>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('pacingPeriod').hasError('required')">
+                                                Pacing Options is required
+                                            </div>
+
+
+
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">Pacing Rate</label><span
+                                                style="color: red">*</span>
+                                            <select style="font-size: 15px;" class="form-select formStyle"
+                                                formControlName="pacingType" required>
+                                                <option *ngFor="let val of pacingRateList" [value]="val"
+                                                    [disabled]="lineItemForm.get('pacingPeriod').value == 'Flight' &&  val == 'ASAP'">
+                                                    {{ val }}
+                                                </option>
+                                            </select>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('pacingType').hasError('required')">
+                                                Pacing Rate is required
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label style="font-size: 13px; font-weight: bold">Pacing Amount</label><span
+                                                style="color: red">*</span>
+                                            <input style="font-size: 15px;" type="number" min="1"
+                                                class="form-control formStyle" placeholder="Pacing Amount"
+                                                formControlName="dailyMaxMicros" required>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('pacingType').hasError('required')">
+                                                Pacing Amount is required
+                                            </div>
+
+
+                                        </div>
+                                    </ng-container>
+                                </div>
+                                <div class="row col-md-12" style="padding-top:5vh;margin:0;">
+                                    <div class="col-md-3" style="padding-top:6px;">
+                                        <mat-slide-toggle [checked]="frequenceToggleCheck"
+                                            (change)="frequcnytoggle($event.checked)"
+                                            style="font-size: 15px; font-weight: bold">Frequency Cap</mat-slide-toggle>
+                                    </div>
+                                    <ng-container *ngIf="frequenceToggleCheck">
+                                        <div class="col-md-2" style="padding:0;padding-top:9px;"><mat-label
+                                                style="font-size: 13px; font-weight: bold">Limit Frequency
+                                                to</mat-label></div>
+                                        <div class="col-md-2">
+                                            <input class="form-control formStyle" style="font-size: 15px;" type="number"
+                                                min="1" formControlName="maxViews" required>
+                                            <div class="invalid-feedback"
+                                                *ngIf="lineItemForm.get('maxViews').hasError('required')">
+                                                Required
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2" style="padding-left:0;padding-top:7px;"><mat-label
+                                                style="font-size: 13px; font-weight: bold">Exposures Per</mat-label>
+                                        </div>
+                                        <div class="col-md-2" style="padding-left:0">
+                                            <select class="form-control formStyle" style="font-size: 15px;"
+                                                formControlName="timeUnit" required>
+                                                <option *ngFor="let val of frequencyCapPeriodList"
+                                                    [value]="val['name']">
+                                                    {{ val['val'] }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                                <div class="row col-md-12" style="padding-top:3vh;margin:0">
+                                    <div class="col-md-12 d-flex align-items-center">
+                                        <span style="font-size: 13px; font-weight: bold;">TrueView Inventory Source
+                                            Targeting</span>
+                                        <ng-container>
+                                            <mat-checkbox style="font-size: 15px;padding-left:2vh" disabled
+                                                [checked]="lineItemForm.get('selectedSourceTargtingList').value.includes('YouTube')">
+                                                YouTube
+                                            </mat-checkbox>
+                                            <mat-checkbox style="font-size: 15px;padding-left:2vh" disabled>
+                                                Google TV
+                                            </mat-checkbox>
+                                            <mat-checkbox style="font-size: 15px;padding-left:2vh" disabled>
+                                                Video Partners
+                                            </mat-checkbox>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12" style="padding-top:3vh;margin:0">
+                                    <div class="col-md-12 d-flex align-items-center">
+                                        <div style="display: flex; align-items: center;">
+                                          <label style="font-size: 13px; font-weight: bold; margin-bottom: 0;">
+                                            Does this line item have European Union(EU) political ads?<span style="color: red; margin-left: 2px;">*</span>
+                                          </label>
+                                          <ng-container>
+                                            <div style="padding-left:2vh;">
+                                              <label style="font-size: 15px; margin-bottom: 0;">
+                                                <input type="radio" name="euPoliticalAds_{{treeIndex.LineItemIndex}}" value="Yes"
+                                                  [checked]="lineItemForm?.get('containsEuPoliticalAds')?.value === 'Yes'"
+                                                  (change)="onEuPoliticalAdsChange('Yes')" required>
+                                                Yes
+                                              </label>
+                                            </div>
+                                            <div style="padding-left:2vh;">
+                                              <label style="font-size: 15px; margin-bottom: 0;">
+                                                <input type="radio" name="euPoliticalAds_{{treeIndex.LineItemIndex}}" value="No"
+                                                  [checked]="lineItemForm?.get('containsEuPoliticalAds')?.value === 'No'"
+                                                  (change)="onEuPoliticalAdsChange('No')" required>
+                                                No
+                                              </label>
+                                            </div>
+                                          </ng-container>
+                                        </div>
+                                      </div>
+                                      <div class="col-md-12" style="margin-top: 4px;">
+                                        <div *ngIf="lineItemForm?.get('containsEuPoliticalAds')?.value === 'Yes'" style="color: #d9534f; font-size: 12px;">
+                                          Display & Video 360 doesn't allow line items with <strong>EU political ads to serve in the EU.</strong> This line item can still serve in other regions.
+                                        </div>
+                                        <div class="invalid-feedback"
+                                          *ngIf="lineItemForm?.get('containsEuPoliticalAds')?.hasError('required') && lineItemForm?.get('containsEuPoliticalAds')?.touched">
+                                          This field is required
+                                        </div>
+                                      </div>
+                                </div>
+                                <div class="row col-md-12 ct-end" style="padding-bottom:1vh;">
+                                    <div class="col-md-2 ct-end" style="padding-right:24px;">
+                                        <button class="btn-primary btn" [disabled]="!lineItemForm.valid">
+                                            <div class="col-md-12" style="align-items: end; display: flex;gap: 4px;">
+                                                <mat-icon style="padding-top: 2px;font-size: 19px;">save</mat-icon>
+                                                <span>Save</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+
+                        <ng-container *ngIf="itemlevel == 2">
+                            <form [formGroup]="adGrpItemForm" (ngSubmit)="adGrpFormSubmit()">
+                                <div class="row col-md-12" style="overflow-x: auto;">
+                                    <div class="row col-md-12" style="padding-top:3vh;margin:0">
+                                        <div class="col-md-12">
+                                            <label for="name" style="font-size: 13px; font-weight: bold">AdGroup
+                                                Name</label><span style="color: red">*</span>
+                                            <input type="text" style="font-size: 15px" class="form-control formStyle"
+                                                id="name" placeholder="Enter AdGroup Name" formControlName="name"
+                                                maxlength="256" />
+                                            <div class="invalid-feedback"
+                                                *ngIf="adGrpItemForm.get('name').hasError('required')">
+                                                Name is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                                        <div class="col-md-6">
+                                            <label for="adGrpStatus" style="font-size: 13px; font-weight: bold">AdGroup
+                                                Status</label><span style="color: red">*</span>
+                                            <select class="form-select formStyle" style="font-size: 15px;"
+                                                placeholder="Select Status" id="adGrpStatus"
+                                                formControlName="adGrpStatus">
+                                                <option style="font-size: 15px;" *ngFor="let type of adGroupStatus"
+                                                    [value]="type">
+                                                    {{ type }}
+                                                </option>
+                                            </select>
+                                            <div class="invalid-feedback"
+                                                *ngIf="adGrpItemForm.get('adGrpStatus').hasError('required')">
+                                                Status is required
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-6">
+                                            <label for="bidCost" style="font-size: 13px; font-weight: bold">Bid
+                                                Cost</label><span style="color: red">*</span>
+                                            <input style="font-size: 15px;" id="bidCost" type="number" min="1"
+                                                class="form-control formStyle" placeholder="Enter Bid Cost"
+                                                formControlName="bidCost" maxlength="256">
+                                            <div class="invalid-feedback"
+                                                *ngIf="adGrpItemForm.get('bidCost').hasError('required')">
+                                                Bid Cost is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12" style="padding-top:4vh;margin:0;padding-bottom:3vh">
+                                        <div class="col-md-12">
+                                            <label for="videoAdFormat" style="font-size: 13px; font-weight: bold">Video
+                                                Ad Format</label><span style="color: red">*</span>
+                                            <select class="form-select formStyle" style="font-size: 15px;"
+                                                formControlName="videoAdFormat" required>
+                                                <option style="font-size: 15px;"
+                                                    *ngFor="let type of adGroupVideoAdFormat" [value]="type.val">
+                                                    {{ type.name }}
+                                                </option>
+                                            </select>
+
+
+                                            <div class="invalid-feedback"
+                                                *ngIf="adGrpItemForm.get('videoAdFormat').hasError('required')">
+                                                Video Ad Format is required
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12 ct-end">
+                                    <div class="col-md-2 ct-end" style="padding-right:24px;">
+                                        <button class="btn-primary btn" [disabled]="adGrpItemForm.invalid">
+                                            <div class="col-md-12" style="align-items: end; display: flex;gap: 4px;">
+                                                <mat-icon style="padding-top: 2px;font-size: 19px;">save</mat-icon>
+                                                <span>Save</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Targeting details">
+                <app-dv360-io-targetting *ngIf="enableTargetingFormData" (liimitcheck)="adgrplimitcheck.emit($event)"
+                    [treeIndex]="treeIndex"></app-dv360-io-targetting>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>
+<div *ngIf="itemlevel == 3">
+    <form [formGroup]="adItemForm" (ngSubmit)="adFormSubmit()" class="adform">
+        <div class="row col-md-12" style="padding-top:3vh;margin:0">
+            <div class="col-md-12">
+                <label style="font-size: 13px; font-weight: bold">Ad Name</label><span style="color: red">*</span>
+                <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Ad Name"
+                    formControlName="name" maxlength="256" required>
+
+                <div class="invalid-feedback" *ngIf="adItemForm.get('name').hasError('required')">
+                    Name is required
+                </div>
+            </div>
+        </div>
+        <div class="row col-md-12" style="padding-top:4vh; margin:0">
+            <div class="col-md-4">
+                <label style="font-size: 13px; font-weight: bold">Ad Status</label><span style="color: red">*</span>
+                <select style="font-size: 15px;" class="form-select formStyle" formControlName="adStatus" required>
+                    <option style="font-size: 15px;" *ngFor="let type of adGroupStatus" [value]="type">
+                        {{ type }}
+                    </option>
+                </select>
+
+                <div class="invalid-feedback" *ngIf="adItemForm.get('adStatus').hasError('required')">
+                    Status is required
+                </div>
+
+
+            </div>
+            <div class="col-md-4">
+                <label style="font-size: 13px; font-weight: bold">Video Id</label><span style="color: red">*</span>
+                <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Video Id"
+                    formControlName="videoId" maxlength="256" required>
+
+                <div class="invalid-feedback" *ngIf="adItemForm.get('videoId').hasError('required')">
+                    Video Id is required
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label style="font-size: 13px; font-weight: bold">Ad Type</label><span style="color: red">*</span>
+                <input style="font-size: 15px;" class="form-control formStyle" [disabled]="true"
+                    placeholder="Enter Ad Type" formControlName="adType">
+            </div>
+        </div>
+
+        <ng-container
+            *ngIf="(lineItemservice.NonIoLevelData[treeIndex.LineItemIndex].adGroups[treeIndex.AdGroupIndex]?.['Video Ad Format'] === 'In-stream') || (lineItemservice.NonIoLevelData[treeIndex.LineItemIndex].adGroups[this.treeIndex.AdGroupIndex]?.['Video Ad Format'] === 'Non skippable') || (lineItemservice.NonIoLevelData[treeIndex.LineItemIndex].adGroups[treeIndex.AdGroupIndex]?.['Video Ad Format'] === 'Efficient reach')">
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-12">
+                    <label style="font-size: 13px; font-weight: bold">Final URL</label><span style="color: red">*</span>
+                    <input style="font-size: 15px;" placeholder="Enter Landing Page URL" formControlName="finalUrl"
+                        maxlength="255" class="form-control formStyle" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('finalUrl').hasError('required')">
+                        Final URL is required
+                    </div>
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('finalUrl').hasError('pattern')">
+                        Please enter a valid URL (e.g.,https://example.com)
+                    </div>
+
+
+                </div>
+            </div>
+
+
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-12">
+                    <label style="font-size: 13px; font-weight: bold">Display URL</label><span
+                        style="color: red">*</span>
+                    <input style="font-size: 15px;" placeholder="Enter Display URL" formControlName="displayUrl"
+                        maxlength="255" class="form-control formStyle" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('displayUrl').hasError('required')">
+                        Display URL is required
+                    </div>
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('displayUrl').hasError('pattern')">
+                        Please enter a valid URL (e.g.,https://example.com)
+                    </div>
+
+
+                </div>
+
+
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+
+                    <label style="font-size: 13px; font-weight: bold">Call To Action Button</label><span
+                        *ngIf="adItemForm.get('headline').value" style="color: red">*</span>
+                    <input class="form-control formStyle" (input)="validationCheck()" style="font-size: 15px;"
+                        placeholder="Enter Action Button Label" formControlName="callToAction" maxlength="10">
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('callToAction').hasError('required')"> CTA is
+                        required
+                    </div>
+
+
+                </div>
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Headline</label><span
+                        *ngIf="adItemForm.get('callToAction').value" style="color: red">*</span>
+                    <input class="form-control formStyle" (input)="validationCheck()" style="font-size: 15px;"
+                        placeholder="Enter Headline" formControlName="headline" maxlength="15">
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('headline').hasError('required')">
+                        Headline is required
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Companion Banner ID</label>
+                    <input style="font-size: 15px;" placeholder="Enter Companion Banner Id"
+                        formControlName="companionBannerId" class="form-control formStyle">
+                </div>
+            </div>
+        </ng-container>
+
+
+        <ng-container
+            *ngIf="lineItemservice.NonIoLevelData[treeIndex.LineItemIndex].adGroups[treeIndex.AdGroupIndex]?.['Video Ad Format'] == 'In-feed video'">
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Headline</label><span style="color: red">*</span>
+                    <input class="form-control formStyle" style="font-size: 15px;" placeholder="Enter Action Headline"
+                        formControlName="headline" maxlength="15" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('headline').hasError('required')">
+                        Headline is required
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Description 1</label><span
+                        style="color: red">*</span>
+                    <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Description"
+                        formControlName="description1" maxlength="35" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('description1').hasError('required')">
+                        Description is required
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Description 2</label><span
+                        style="color: red">*</span>
+                    <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Description"
+                        formControlName="description2" maxlength="35" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('description2').hasError('required')">
+                        Description is required
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container
+            *ngIf="lineItemservice.NonIoLevelData[treeIndex.LineItemIndex].adGroups[treeIndex.AdGroupIndex]?.['Video Ad Format'] == 'Responsive'">
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-12">
+                    <label style="font-size: 13px; font-weight: bold">Final URL</label><span style="color: red">*</span>
+                    <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Landing Page URL"
+                        formControlName="finalUrl" maxlength="255" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('finalUrl').hasError('required')">
+                        Final URL is required
+                    </div>
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('finalUrl').hasError('pattern')">
+                        Please enter a valid URL (e.g.,https://example.com)
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-12">
+                    <label style="font-size: 13px; font-weight: bold">Description</label><span
+                        style="color: red">*</span>
+                    <input style="font-size: 15px;" class="form-control formStyle" placeholder="Enter Description"
+                        formControlName="description1" maxlength="35" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('description1').hasError('required')">
+                        Description is required
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Call To Action Button</label><span
+                        *ngIf="adItemForm.get('headline').value" style="color: red">*</span>
+                    <input class="form-control formStyle" (input)="validationCheck()" style="font-size: 15px;"
+                        placeholder="Enter Action Button Label" formControlName="callToAction" maxlength="10">
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('callToAction').hasError('required')">
+                        CTA is required
+                    </div>
+
+
+                </div>
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Headline</label><span
+                        *ngIf="adItemForm.get('callToAction').value" style="color: red">*</span>
+                    <input class="form-control formStyle" (input)="validationCheck()" style="font-size: 15px;"
+                        placeholder="Enter Action Headline" formControlName="headline" maxlength="15">
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('headline').hasError('required')">
+                        Headline is required
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-12">
+                    <label style="font-size: 13px; font-weight: bold">Long Headline</label><span
+                        style="color: red">*</span>
+                    <input class="form-control formStyle" style="font-size: 15px;" placeholder="Enter Long Headline"
+                        formControlName="longHeadline" maxlength="90" required>
+
+                    <div class="invalid-feedback" *ngIf="adItemForm.get('longHeadline').hasError('required')">
+                        Long Headline is required
+                    </div>
+                </div>
+            </div>
+            <div class="row col-md-12" style="padding-top:4vh; margin:0">
+                <div class="col-md-6">
+                    <label style="font-size: 13px; font-weight: bold">Companion Banner ID</label>
+                    <input style="font-size: 15px;" placeholder="Enter Companion Banner Id"
+                        formControlName="companionBannerId" class="form-control formStyle">
+                </div>
+            </div>
+        </ng-container>
+
+
+
+
+        <div class="row col-md-12 ct-end" style="padding-top:3vh; margin:8px;">
+            <div class="col-md-2 ct-end" style="padding-right:14px;">
+                <button class="btn-primary btn" [disabled]="!adItemForm.valid">
+                    <div class="col-md-12" style="align-items: end; display: flex;gap: 4px;">
+                        <mat-icon style="padding-top: 2px;font-size: 19px;">save</mat-icon>
+                        <span>Save</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+    </form>
+</div>

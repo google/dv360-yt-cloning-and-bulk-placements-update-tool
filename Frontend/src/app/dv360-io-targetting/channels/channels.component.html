@@ -1,0 +1,96 @@
+<div class="row col-md-17">
+   
+    <div class="col-md-12 row " style="padding-top: 3vh; padding-left: 3vh;">
+
+        <div class="col-md-6">
+            <div class="col-md-12 listbox" style="height: 70vh;">
+               
+                <div class="col-md-12 row input-group mb-3" style="padding-left: 23px;padding-top: 7px;">
+                     
+                    <input type="text" class="form-control serach-input"  [formControl]="itemControl"
+                placeholder="Enter search term or select filters">
+                   
+                </div>
+               <div class="col-md-12 row" style=" height: 83%;overflow-x: hidden;">
+
+                    <div class="col-md-12">
+                        <ng-container *ngFor="let option of channelList">
+                            <div class="col-md-12 row sp-bt">
+                                <div class="col-md-10">
+        
+                                    <mat-option>{{option.displayName}}</mat-option>
+        
+                                </div>
+                                <div class="col-md-2"
+                                    style="display: flex;justify-content: end;">
+                                    <mat-icon (click)="include(option)"
+                                        [id]="'inc-'+option.channelId"
+                                        style="cursor: pointer;color: #1A73E8;">add_circle_outline</mat-icon>&nbsp;
+                                    <mat-icon (click)="exclude(option)"
+                                        [id]="'exc-'+option.channelId"
+                                        style="cursor: pointer;">not_interested</mat-icon>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 row" style="gap: 6px;max-height: 67vh;">
+            <ng-container>
+                    <div class="col-md-12 listbox inc-exc-listbox" style="height: 52%;">
+                        <div class="col-md-13 row selected-header">
+                            <div class="col-md-9">
+                                <span
+                                    style="font-size: 13px;font-weight: 500;">Included({{inclusionList.length}})</span>
+                            </div>
+                            <div class="col-md-3"
+                                style="display: flex;justify-content: end;">
+                                <a class="clear-all-text"
+                                    (click)="clearAll('Included')">Clear</a>
+                            </div>
+            
+                        </div>
+            
+                        <div class="col-md-12 listitem" >
+                            <mat-chip-row  style="margin: 8px  6px;" *ngFor="let inc of inclusionList"  class="mat-chip" (removed)="removeInc(inc.channelId)">
+                                <div class="col-md-12 row sp-bt">
+                                  <div class="col-md-10" style="font-size: 11px;display: flex;">
+                                    {{inc.displayName}}&nbsp; <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+                                    >cancel</mat-icon>
+                                  </div>
+                                </div>
+                              </mat-chip-row>
+                        </div>
+                    </div>
+                    </ng-container>
+            
+                    <div class="col-md-12 listbox inc-exc-listbox" style="height: 51%;" >
+                        <div class="col-md-13 row selected-header">
+                            <div class="col-md-9">
+                                <span
+                                    style="font-size: 13px;font-weight: 500;">Excluded({{exclusionList.length}})</span>
+                            </div>
+                            <div class="col-md-3"
+                                style="display: flex;justify-content: end;">
+                                <a class="clear-all-text"
+                                    (click)="clearAll('Excluded')">Clear </a>
+                            </div>
+            
+                        </div>
+            
+                        <div class="col-md-12">
+                            <mat-chip-row class="mat-chip"  *ngFor="let exc of exclusionList" (removed)="removeExc(exc.channelId)"
+                                style="margin: 8px  6px;">
+                                <div class="col-md-12 row sp-bt">
+                                    <div class="col-md-10" style="font-size: 11px;display: flex;">
+                                        {{exc.displayName}} &nbsp;  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+                                        >cancel</mat-icon>
+                                    </div>            
+                               </div>
+                            </mat-chip-row>
+                        </div>
+                    </div>
+                </div>
+    </div>
+</div>

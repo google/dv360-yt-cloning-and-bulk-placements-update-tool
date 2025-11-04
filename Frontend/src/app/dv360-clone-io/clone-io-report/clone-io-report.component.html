@@ -1,0 +1,176 @@
+<div class="col-md-12 row al-ct modal-header">
+    <div class="col-md-6">
+        <span style="font-size: 15px;font-style: normal;font-weight: 700;">Insertion Order Preview</span>
+    </div>
+    <div class="col-md-6 ct-end" style="gap: 1vh;">
+        <div class="col-md-4 ct-end">
+            <button class="btn-primary btn reset-btn" (click)="cancel()"> Cancel</button>
+        </div>
+        <div class="col-md-9">
+            <button class="btn-primary btn" style="width: 100%;" (click)="submit()"> Save & Continue to IO Targeting</button>
+        </div>
+    </div>
+</div>
+
+<div class="row col-md-12 pad" style="padding-top: 3vh;">
+    <div class="col-md-3 keyLabel">
+        Camapaign Name:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        {{displayData?.displayName}}
+    </div>
+
+</div>
+
+<div class="row col-md-12 pad" style="padding-top: 3vh;">
+    <div class="col-md-3 keyLabel">
+        Status:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        {{displayData?.entityStatus}}
+    </div>
+
+</div>
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        Pacing Period:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-5">
+        {{displayData?.pacing.pacingPeriod}}
+    </div>
+    <div class="col-md-2 keyLabel">
+        Pacing Type:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-2">
+        {{displayData?.pacing.pacingType}}
+    </div>
+
+</div>
+
+
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        KPI Type:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-5" [ngSwitch]="displayData?.kpi.kpiType">
+        <span *ngSwitchCase="'KPI_TYPE_CPM'">Cost Per Thousand Impressions(CPM)</span>
+        <span *ngSwitchCase="'KPI_TYPE_CPC'">Cost Per Click(CPC)</span>
+        <span *ngSwitchCase="'KPI_TYPE_VCPM'"> Cost per thousand viewable impressions(VCPM)</span>
+        <span *ngSwitchCase="'KPI_TYPE_CTR'">Impression click-through rate (CTR)</span>
+        <span *ngSwitchCase="'KPI_TYPE_VIEWABILITY'"> Viewability %</span>
+    </div>
+    <div class="col-md-2 keyLabel">
+        KPI Value 
+        <ng-container *ngIf="displayData?.kpi.kpiType == 'KPI_TYPE_VIEWABILITY'">(%)</ng-container>
+        <ng-container *ngIf="displayData?.kpi.kpiType == 'KPI_TYPE_CTR'">(%)</ng-container>
+        <ng-container *ngIf="displayData?.kpi.kpiType == 'KPI_TYPE_VCPM'">({{currencyCode |currencySymbol}})</ng-container>
+        <ng-container *ngIf="displayData?.kpi.kpiType == 'KPI_TYPE_CPC'">({{currencyCode |currencySymbol}})</ng-container>
+        <ng-container *ngIf="displayData?.kpi.kpiType == 'KPI_TYPE_CPM'">({{currencyCode |currencySymbol}})</ng-container>:
+    </div>
+    <div class="col-md-2">
+        <ng-container *ngIf="displayData?.kpi.kpiAmountMicros else percentMicro">
+           {{displayData?.kpi.kpiAmountMicros}}
+        </ng-container>
+        <ng-template #percentMicro>
+            {{displayData?.kpi.kpiPercentageMicros}}
+        </ng-template>
+        
+    </div>
+
+</div>
+
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        IO Objective:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        <ng-container [ngSwitch]="displayData?.optimizationObjective">
+            <span *ngSwitchCase="'NO_OBJECTIVE'">Insertion order without objective</span>
+            <span *ngSwitchCase="'BRAND_AWARENESS'">Brand Awareness</span>
+            <span *ngSwitchCase="'CONVERSION'">Conversion</span>
+            <span *ngSwitchCase="'CLICK'">Click</span>
+            <span *ngSwitchDefault>{{displayData?.optimizationObjective}}</span>
+        </ng-container>
+    </div>
+</div>
+
+<div class="row col-md-12 pad" style="padding-top: 3vh;">
+    <div class="col-md-7 keyLabel">
+        Automatically optimize your budget allocation at Line item level:
+    </div>
+    <div class="col-md-4">
+        {{displayData?.budget?.automationType == "INSERTION_ORDER_AUTOMATION_TYPE_NONE" ? 'No':'Yes'}}
+    </div>
+
+</div>
+
+<div class="row col-md-12 pad" *ngIf="displayData.budget.budgetSegments.length > 0" style="padding-top: 0vh;">
+    <div class="col-md-4 toggle-name" style="padding-top: 3vh;">
+        Budget Segment
+        <span style="color: red">*</span>
+    </div>
+</div>
+
+<div class="row col-md-10 pad" style="padding-top: 0vh;padding-left: 16vh;">
+    <table style="font-size:smaller">
+        <thead>
+            <tr>
+                <th style="width: '10%'">Start Date</th>
+                <th style="width: '10%'">End Date</th>
+                <th style="width: '20%'">Description</th>
+                <th style="width: '10%'">Budget Amount({{currencyCode |currencySymbol}})</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr *ngFor="let tdata of displayData.budget.budgetSegments">
+                <td style="word-wrap: break-word">
+                    {{tdata.dateRange.startDate.day}}/{{tdata.dateRange.startDate.month}}/{{tdata.dateRange.startDate.year}}
+                </td>
+                <td style="word-wrap: break-word">
+                    {{tdata.dateRange.endDate.day}}/{{tdata.dateRange.endDate.month}}/{{tdata.dateRange.endDate.year}}
+                </td>
+                <td style="word-wrap: break-word">
+                    {{tdata.description}}
+                </td>
+                <td style="word-wrap: break-word">{{tdata.budgetAmountMicros/1000000}}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<ng-container>
+    <div class="row col-md-12 pad" style="padding-top: 3vh;">
+        <div class="col-md-3 keyLabel toggle-name">
+           Frequency Cap
+        </div>
+        <div class="col-md-8">
+            {{displayData?.frequencyCap.maxImpressions ? 'Enabled':'Disabled'}}
+        </div>
+    
+    </div>
+    <div  *ngIf="displayData?.frequencyCap.maxImpressions" class="row col-md-12 pad" style="height: 12vh;">
+        <div class="col-md-3 keyLabel">
+            Limit Frequency To:
+        </div>
+        <div class="col-md-2">
+            {{displayData?.frequencyCap.maxImpressions}}
+        </div>
+        <div class="col-md-2 keyLabel">
+            Exposures Per:
+        </div>
+        <div class="col-md-3">
+            {{displayData?.frequencyCap.timeUnitCount}}&nbsp;&nbsp;
+            {{displayData?.frequencyCap.timeUnit}}
+        </div>
+
+    </div>
+</ng-container>

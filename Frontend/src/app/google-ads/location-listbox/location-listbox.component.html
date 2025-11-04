@@ -1,0 +1,30 @@
+<div class="col-md-12 row al-ct tar-exc-header">
+  <div class="col-md-8">
+    <span class="headline">Bulk Location Selection</span>
+  </div>
+  <div class="col-md-4 ct-end" style="gap: 1vh;">
+      <div class="col-md-4">
+          <button class="btn-primary btn reset-btn" (click)="cancel()">Cancel</button>
+          </div>
+      <div class="col-md-4">
+      <button class="btn-primary btn" style="width: 100%;" [disabled]="submitFlag" (click)="submit()">Submit</button>
+  </div>
+  </div>
+</div>
+
+<div class="row col-md-12 ct-st">
+  <div class="col-md-9">
+      <app-glistbox 
+      [width]="'98%'"
+      [matChipAreaHeight]="'37vh'"
+      [incHeight]="'68vh'"
+      [isVaidateBtnDown]="true"
+      [targetingData]="locationValues"
+      [validIdFlag]="true"
+    [youtubeIdLabel]="'locationIds'"
+      [excTextAreHeight]="'24%'"
+      [isExclusionVisible]="false"
+      (listData)="getLocationList($event)"
+    ></app-glistbox>
+  </div>
+</div>

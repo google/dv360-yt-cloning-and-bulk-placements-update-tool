@@ -1,0 +1,489 @@
+<div class="main-ui" style="overflow-x: hidden"   [ngStyle]="{ height: ioRouterFlag ? '90%' : '100%' }">
+  <ng-container *ngIf="ioRouterFlag">
+  <div class=" row col-md-12 page-header" fxLayout="column">
+    <div style="font-size: 16px;" class="col-md-10 label-header">
+      <span class="p-1">IO Targeting</span>
+    </div>
+    <div class="col-md-2 ct-end">
+      <button type="button" title="Save and Continue"    style="display: flex; font-size: 14px;" (click)="generateSdf()" class="btn btn-primary unset">
+       Save and Continue&nbsp;<mat-icon style="line-height: 21px;font-size: 18px;height: 20px;">arrow_forward</mat-icon></button>&nbsp;&nbsp;
+     </div>
+  </div>
+  
+  <div class="row col-md-12 breadcrumbs">
+    {{ partnerName }} > {{ advertiserName }} > {{newCampaignName}} > {{ newIOName}} >IO Targeting
+  
+  </div>
+ 
+</ng-container>
+  <div
+    class="col-md-12 row"  [ngClass]="ioRouterFlag ? 'io-panel' : 'non-io-panel'" [ngStyle]="{ height: ioRouterFlag ? '75vh' : '64vh' }"> 
+
+    <div class="io-panel-left-list" [ngClass]="ioRouterFlag ? 'col-md-2' : 'col-md-3'" [ngStyle]="{ 'max-height': ioRouterFlag ? '100%' : '64vh' }"
+    >
+      <mat-list role="navigation"  [ngStyle]="{ 'margin-left': ioRouterFlag ? '-2vh' : '' }">
+        <mat-list-item
+          class="crsr-point"
+          [id]="'tar' + i"
+          [ngClass]="i == 0 ? 'menu-selected' : ''"
+          style="height: 56px"
+          #matitem
+          *ngFor="let option of navbarOption; let i = index"
+          (click)="openDetailsEditFormDialog(option, matitem)"
+        >
+          {{ option }}
+
+          <!-- <div class="side-nav-separator"></div> -->
+        </mat-list-item>
+      </mat-list>
+      <div class="col-md-12 row" style="justify-content: center;padding-left: 5vh;" *ngIf="treeLevel == 1">
+        <button class="btn-primary btn reset-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@getbootstrap" (click)="selectedLineItem = []" > Bulk Update</button>
+      </div>
+    </div>
+    <div [ngClass]="ioRouterFlag ? 'col-md-10 io-panel-right-list' : 'right-side-nav-targetting col-md-9'"  style="height: 100%">
+      <ng-container *ngIf="selectedTarget == 'Audience List'">
+        <div class="row col-md-12"></div>
+        <div class="row col-md-17">
+          <mat-tab-group (selectedTabChange)="tabChange($event)">
+            <mat-tab
+              *ngFor="let tabtitle of selelectedTabs; let index = index"
+              [label]="tabtitle"
+            >
+
+              <div
+              class="col-md-12 row" style="justify-content: end;"    [ngStyle]="{ 'padding-top': ioRouterFlag ? '2vh' : '0vh' }">
+              <div class="ct-end col-md-4" *ngIf="!ioRouterFlag">
+                <span class="incClass">Inclusion</span>&nbsp;
+                <mat-slide-toggle [checked]="toggleBtn"
+                  (change)="toggleInclusionOrExclusion($event.checked)"
+                  >Exlusion</mat-slide-toggle
+                >
+              </div>
+            </div>
+              <div
+                class="col-md-12 row"
+                style="padding-top: 0vh; padding-left: 2vh"
+              >
+                <div class="col-md-6">
+                  <div
+                    class="col-md-12 listbox"
+                    [ngStyle]="{ height: ioRouterFlag ? '64vh' : '52vh' }"
+                  >
+                    <div class="col-md-12 row input-group mb-3" style="padding-left: 23px;padding-top: 7px;">
+                     
+                        <input type="text" class="form-control serach-input"  [formControl]="itemControl"
+                        placeholder="Enter or search Audience">
+                       
+                    </div>
+                    <div
+                      class="col-md-12 row"
+                      style="overflow-x: hidden" [ngStyle]="{'height':ioRouterFlag?'83%':'79%'}">
+                      <div class="col-md-12">
+                        <mat-option
+                          *ngFor="
+                            let item of !toggleBtn
+                              ? isAffinity
+                                ? afntyincListOptions
+                                : inMarincListOptions
+                              : isAffinity
+                              ? afntyexcListOptions
+                              : inMarexcListOptions
+                          "
+                          [disabled]="
+                            setDisabled(
+                              item.displayName,
+                              !toggleBtn
+                                ? isAffinity
+                                  ? afntyexcStedItems
+                                  : inMarexcStedItems
+                                : isAffinity
+                                ? afntyIncStedItems
+                                : inMarIncStedItems
+                            )
+                          "
+                        >
+                          <div>
+                            <mat-checkbox
+                              [checked]="
+                                setCheckbox(
+                                  item.displayName,
+                                  !toggleBtn
+                                    ? isAffinity
+                                      ? afntyIncStedItems
+                                      : inMarIncStedItems
+                                    : isAffinity
+                                    ? afntyexcStedItems
+                                    : inMarexcStedItems
+                                )
+                              "
+                              (change)="toggleSelectionCheckbox(item, $event)"
+                              (click)="$event.stopPropagation()"
+                            >
+                              <span style="cursor: auto; font-size: 14px"
+                                >{{ item.displayName }} </span
+                              >&nbsp;
+                            </mat-checkbox>
+                          </div>
+                        </mat-option>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6" style="height: 57vh" >
+                  <div class="col-md-12 listbox"  style="overflow-x: hidden;" [ngStyle]="{ height: ioRouterFlag ? '64vh' : '52vh' }">
+                    <div class="col-md-13 row selected-header" style="margin:0">
+                    <div class="col-md-6" style="padding-left: 2px">
+                      <span class="heading">Selected ({{
+                          isAffinity
+                            ? !toggleBtn
+                              ? afntyIncStedItems.length
+                              : afntyexcStedItems.length
+                            : !toggleBtn
+                            ? inMarIncStedItems.length
+                            : inMarexcStedItems.length
+                        }})
+                        </span
+                      >
+                    </div>
+                    <div style="margin-left: 5vh;padding-right: 0vh;" *ngIf="ioRouterFlag"
+                    [ngClass]="ioRouterFlag ? 'col-md-3' : 'col-md-4'"
+                    class="ct-end"
+                  >
+                    <span class="incClass">Inclusion</span>&nbsp;
+                    <mat-slide-toggle
+                      [checked]="toggleBtn"
+                      (change)="toggleInclusionOrExclusion($event.checked)"
+                      >Exlusion</mat-slide-toggle
+                    >
+                  </div>
+                    <div [ngClass]="ioRouterFlag? 'col-md-2': 'col-md-5 ct-end'">
+                      <a
+                        class="clear-all-text"
+                        (click)="isAffinity ? ClearAllAff() : ClearAllMar()"
+                        >Clear All
+                      </a>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-md-12">
+                    <mat-chip-row *ngFor="let item of isAffinity ? !toggleBtn? afntyIncStedItems: afntyexcStedItems: !toggleBtn? inMarIncStedItems: inMarexcStedItems"
+                      style="margin: 6px 5px"
+                      (removed)="remove(item)"
+                    >
+                      <div class="col-md-12 row sp-bt">
+                        <div class="col-md-10" style="font-size: 11px;display: flex;">
+                          {{ item.label }} &nbsp;  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+                          >cancel</mat-icon
+                        >
+                        </div>
+
+                      </div>
+                    </mat-chip-row>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+      </ng-container>
+      <app-brand-safety-line-item  *ngIf="selectedTarget == 'Category exclusions'" [prefillingDetails]="category_exclusionLI" (categoryExlc)="getCategoryExclc($event)" ></app-brand-safety-line-item>
+
+      <ng-container *ngIf="ioRouterFlag">
+        <app-language-inclusion-li *ngIf="selectedTarget == 'Language'" [prefillingDetails]="languageTargetingIO"></app-language-inclusion-li>
+        </ng-container>
+        <ng-container *ngIf="!ioRouterFlag" >
+        <app-language-inclusion-li *ngIf="selectedTarget ==  'Language'" [ioRouterFlag]="ioRouterFlag"  (setLanguageValues)="getLanguageValues($event)"
+        [prefillingDetails]="languageInclusionLI"></app-language-inclusion-li>
+      </ng-container>
+
+      <ng-container *ngIf="selectedTarget == 'Demographics'">
+        <app-dv360-demographics
+          *ngIf="ioRouterFlag"
+          [ioTargetData]="demographicsIOData"
+        ></app-dv360-demographics>
+        <app-dv360-demographics-adgrp
+          *ngIf="!ioRouterFlag" (setDemoGraphicData)="getDemoGraphicData($event)"
+          [prefillingDetails]="demoAdGrp"
+        ></app-dv360-demographics-adgrp>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == navbarOption[11]">
+        <app-dv360-environment
+          *ngIf="option == '' && ioTargetData"
+          [ioTargetDataEnvironment]="ioTargetData"
+        ></app-dv360-environment>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Device'">
+        <app-dv360-device (selectDeviceData)="getDeviceData($event)" 
+        [ioRouterFlag]="ioRouterFlag"
+        [ioTargetDevice]="ioRouterFlag ? ioTargetData : deviceIncLists"
+      ></app-dv360-device>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == navbarOption[10]">
+        <app-dv360-brand-safety
+          *ngIf="option == '' && ioTargetData"
+          [ioTargetBrandSafety]="ioTargetData"
+        ></app-dv360-brand-safety>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Keyword exclusions' || selectedTarget == 'Keyword Targeting' || selectedTarget == 'Keywords'">
+        <app-listbox
+          [targetingData]="keywordsTargetingDataIO"
+          [incHeight]="!ioRouterFlag ? '63vh' : '71vh'"
+          [matChipAreaHeight]="!ioRouterFlag ? '38vh' : '45vh'"
+          [excHeight]="!ioRouterFlag ? '63vh' : '74vh'"
+          [nkwHeight]="!ioRouterFlag ? '62vh' : '28vh'"
+          [placeHolder]="'Keywords'"
+          [width]="!ioRouterFlag ? '96%' : '98%'"
+          [treeIndex]="treeLevel >1? treeIndex :null"
+          [excTextAreHeight]="option == 'adGrp' ? '59vh':'15vh'"
+          [incListFlag]="treeLevel == 1 ? false : true"
+          (listData)="getKeywordList($event)"
+        ></app-listbox>
+      </ng-container>
+
+      <ng-container *ngIf="selectedTarget == 'Apps'">
+        <app-listbox
+          [targetingData]="appsTargetingIOData"
+          [prefillingDetails]="appDataLI"
+          [treeIndex]="treeIndex"
+          [width]="!ioRouterFlag ? '96%' : '98%'"
+          [placeHolder]="'Apps'"
+          [matChipAreaHeight]="!ioRouterFlag ? '38vh' : '45vh'"
+          [incHeight]="!ioRouterFlag ? '63vh' : '71vh'"
+          [excHeight]="!ioRouterFlag ? '63vh' : '71vh'"
+          [excTextAreHeight]="'24%'"
+          (listData)="getApplist($event)"
+        ></app-listbox>
+      </ng-container>
+
+      <ng-container *ngIf="selectedTarget == 'URLs'">
+        <app-listbox
+          [targetingData]="urlsTargetingIOData"
+          [urlFlag] = "true"
+          [width]="!ioRouterFlag ? '96%' : '98%'"
+          [matChipAreaHeight]="!ioRouterFlag ? '38vh' : '45vh'"
+          [treeIndex]="treeIndex"
+          [placeHolder]="'Urls'"
+          [incHeight]="!ioRouterFlag ? '63vh' : '71vh'"
+          [excHeight]="!ioRouterFlag ? '63vh' : '71vh'"
+          [excTextAreHeight]="'24%'"
+          (listData)="getUrllist($event)"
+        ></app-listbox>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Geography'">
+        <app-dv360-io-geography
+          [ioTargetData]="ioTargetData"
+          [ioRouterFlag]="ioRouterFlag"
+          (setNonIoGeoData)="getGeoData($event)"
+          [advertiserId]="cloneioservice?.advertiserId || advertiserId"
+          [prefillingDetails]="geographyLI"
+        ></app-dv360-io-geography>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Viewability'">
+        <div class="col-md-12 row device-ui">
+          <div class="col-md-12 row selected-header" style="margin:0">
+            <div class="col-md-5" style="font-size:15px; font-weight:bold;">  Select Viewability Type</div>
+           
+            </div>
+            
+        <div class="row" style="height: 61vh;padding-top: 0vh;">
+          <div class="row col-md-12" style="height: 10vh;">
+            <mat-radio-group
+            aria-label="Select an option"
+            [value]="
+              iotargetservice.ioTargetLevelData[
+                'Viewability Targeting Active View'
+              ]
+            "
+            (change)="changeViewability($event)"
+            style="padding: 0vh 0vh 0vh 3vh"
+          >
+            <div class="col-md-12 row">
+              <div class="col-md-4">
+                <div class="col-md-12">
+                  <mat-radio-button value="0.9"
+                    >90% or greater (most viewable)</mat-radio-button
+                  >
+                </div>
+                <div class="col-md-12">
+                  <mat-radio-button value="0.8"
+                    >80% or greater</mat-radio-button
+                  >
+                </div>
+                <div class="col-md-12">
+                  <mat-radio-button value="0.7"
+                    >70% or greater</mat-radio-button
+                  >
+                </div>
+
+                <div class="col-md-12">
+                  <mat-radio-button value="0.6"
+                    >60% or greater</mat-radio-button
+                  >
+                </div>
+                <div class="col-md-12">
+                  <mat-radio-button value="0.5"
+                    >50% or greater
+                  </mat-radio-button>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="col-md-12">
+                  <mat-radio-button value="0.4"
+                    >40% or greater</mat-radio-button
+                  >
+                </div>
+
+                <div class="col-md-12">
+                  <mat-radio-button value="0.3"
+                    >30% or greater
+                  </mat-radio-button>
+                </div>
+                <div class="col-md-12">
+                  <mat-radio-button value="0.2"
+                    >20% or greater</mat-radio-button
+                  >
+                </div>
+                <div class="col-md-12">
+                  <mat-radio-button value="0.1"
+                    >10% or greater</mat-radio-button
+                  >
+                </div>
+
+                <div class="col-md-12">
+                  <mat-radio-button value=""
+                    >All impressions (greatest reach)</mat-radio-button
+                  >
+                </div>
+              </div>
+            </div>
+          </mat-radio-group>
+          </div>
+        </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="false">
+        <div class="col-md-12 row" style="padding: 8vh 0vh 0vh 3vh">
+          <div class="col-md-4" style="display: flex; gap: 4px">
+            <mat-checkbox
+              class="example-margin"
+              [checked]="livestreamCheck"
+              (change)="updateDelivery($event.checked, 'livestream;')"
+            >
+            </mat-checkbox>
+            <div>
+              <mat-label style="display: inline-block">Livestream</mat-label>
+              <p class="checkbox-summary">Content being experienced live</p>
+            </div>
+          </div>
+          <div class="col-md-4" style="display: flex; gap: 4px">
+            <mat-checkbox
+              class="example-margin"
+              [checked]="onDemandCheck"
+              (change)="updateDelivery($event.checked, 'on-demand;')"
+            >
+            </mat-checkbox>
+            <div>
+              <mat-label style="display: inline-block"> On-demand</mat-label>
+              <p class="checkbox-summary">
+                Recorded content played at a later time
+              </p>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="selectedTarget == 'Day & Time'">
+        <app-date-time
+          [ioRouterFlag]="ioRouterFlag"
+          [prefillingDetails]="dateTimeLI"
+          (setDayTime)="getDayTime($event)"
+        ></app-date-time>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Channel'">
+        <app-channels></app-channels>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Youtube Video'">
+        <app-listbox
+          [targetingData]="vChannelTargetingIOData"
+          [incHeight]="'63vh'"
+          [width]="!ioRouterFlag ? '96%' : '98%'"
+          [placeHolder]="'youtube Videos'"
+          [matChipAreaHeight]="'38vh'"
+          [treeIndex]="treeIndex"
+          [excHeight]="'63vh'"
+          [validIdFlag]="'video'"
+          [excTextAreHeight]="'24%'"
+          (listData)="getVideoChannellist($event)"
+        ></app-listbox>
+      </ng-container>
+
+      <ng-container *ngIf="selectedTarget == 'Youtube Channel'">
+        <app-listbox
+          [targetingData]="yChannelTargetingIOData"
+          [incHeight]="'63vh'"
+          [excHeight]="'63vh'"
+          [width]="!ioRouterFlag ? '96%' : '98%'"
+          [placeHolder]="'Youtube Channels'"
+          [treeIndex]="treeIndex"
+          [matChipAreaHeight]="'38vh'"
+          [excTextAreHeight]="'24%'"
+          [validIdFlag]="'channel'"
+          [maxLimit]="9500"
+          (listData)="getYoutubeChannellist($event)"
+        ></app-listbox>
+      </ng-container>
+      <ng-container *ngIf="selectedTarget == 'Category Targeting'">
+        <app-category-targeting [ioRouterFlag]="ioRouterFlag" [treeIndex]="treeIndex"
+          [categoryTargetingData]="categorytargetingData"
+          (setCategoryValues)="getCategoryValues($event)"
+        ></app-category-targeting>
+      </ng-container>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="!ioRouterFlag">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header" style="padding-bottom: 1vh;padding-top: 1vh;gap: 4vh;">
+      <div class="col-md-9" style=" padding-left: 1vh;">
+        <span class="modal-title fs-5" id="exampleModalLabel" style="line-height: 2;">Bulk Update</span>
+      </div>
+      <div class="col-md-2 ct-end" style="padding-right: -2vh;">
+       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+            </div>
+        <div class="modal-body">
+     
+            <div class="mb-3">
+              <mat-form-field>
+              <mat-select [(value)]="selectedLineItem" style="padding-left: 11px;
+    font-size: 12px; width: 98%;" multiple placeholder="Select line item for which you want to apply">
+                <ng-container  *ngFor="let item of  liadserv.NonIoLevelData; let i = index">
+                <mat-option [value]="i" *ngIf="i !== treeIndex.LineItemIndex">
+                    <div class="option-text">
+                        <span>{{ item.Name }}</span>
+                    </div>
+                </mat-option>
+                </ng-container>
+                </mat-select>
+                </mat-form-field>
+            </div>
+          
+     
+        </div>
+        <div class="modal-footer" style="padding: 5px!important">
+        
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" [disabled]="!selectedLineItem.length" (click)="bulkUpdateSubmit()">Apply</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  <div class="loading-indicator" *ngIf="populateFlag">
+    <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="col-md-12 row al-ct tar-exc-header">
+    <div class="col-md-9">
+        <span class="tar-inner-text">Bulk Targeting Selection</span>
+    </div>
+    <div class="col-md-3 ct-end" style="gap: 1vh;">
+        <div class="col-md-5">
+            <button class="btn-primary btn reset-btn" (click)="onNoClick()" > Cancel</button>
+            </div>
+       
+    </div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <br>
+        <textarea style="float: center; margin: 0 auto; font-size: large" #searchInput 
+        style="width: 400px; height: 300px; font-size: large;" (keyup)="onKeyUp($event)"
+        [formControl]="textArea" name="textArea" placeholder="Enter the valid category path"></textarea>
+        <br>
+        <br>
+
+        <div class="col-md-12 row ct-st" *ngIf="invalidInputs && invalidInputs.length == 0 && isValidateSelected">
+            All the Category Path entered are Valid
+</div>
+        <br>
+
+        <ng-container  *ngIf="invalidInputs && invalidInputs.length > 0 && isValidateSelected">
+
+            <div class="col-md-12 row ct-st" >
+                <div class="col-md-6"  style="padding-top: 0vh;">
+                Invalid Category Path : -
+                </div>
+                <div class="col-md-3">
+                    <button class="btn-primary btn"  (click)="downloadInvalidInputs()" >
+                        <div
+                        class="col-md-12"
+                        style="align-items: end; display: flex; gap: 4px"
+                      >
+                        <mat-icon style="padding-top: 2px; font-size: 19px"
+                          >save_alt</mat-icon
+                        >
+                        <span>Download</span>
+                      </div>
+
+                    </button>
+                </div>
+    </div>
+  
+        </ng-container>
+
+<br>
+<br>
+        <div class="row col-md-12 ct-st"  >
+            <div class="col-md-4">
+                <button class="btn-primary btn" style="width: 100%;" [disabled]="!textArea.valid" (click)="onClickValidate()">Validate</button>
+                </div>
+            <div class="col-md-4">
+                <button class="btn-primary btn" style="width: 100%;" [disabled]="!(isValidateSelected && validInputs.length > 0)" (click)="update()">Update</button>
+        </div>
+            
+        </div>

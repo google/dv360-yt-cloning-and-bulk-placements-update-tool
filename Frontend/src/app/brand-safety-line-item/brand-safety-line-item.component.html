@@ -1,0 +1,17 @@
+<p style="text-align: center; font-size: 20px; font-weight: 300; padding-top: 20px">Content categories</p>
+<div class="list-container">
+    <mat-radio-group [(ngModel)]="contentCategoriesSelected" (change)="onChangeContentCategories($event)">
+        <mat-list *ngIf="contentCategoriesDetails.length > 0">
+            <mat-list-item *ngFor="let category of contentCategoriesDetails" class="list-item">
+                <div mat-line>
+                    <mat-radio-button [value]="category['title']" [checked]="isSelected(category['title'])">
+                        <span style="font-size: 15px;">{{ category['title'] }}</span>
+                    </mat-radio-button>
+                </div>
+                <div mat-line>
+                    <span style="color: gray; font-size: 13px; margin-left: 40px">{{ category['description'] }}</span>
+                </div>
+            </mat-list-item>
+        </mat-list>
+    </mat-radio-group>
+</div>

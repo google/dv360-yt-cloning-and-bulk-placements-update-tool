@@ -1,0 +1,30 @@
+<div class="col-md-12 row environment-ui">
+  <div class="col-md-12 row selected-header" style="margin:0">
+    <div class="col-md-5" style="font-size:15px; font-weight:bold;"> Select Environment Type</div>
+    <div class="col-md-6 ct-end" style="font-size:13px; font-weight:bold">
+    </div>
+  </div>
+
+  <div class="row" style="height: 61vh;padding-top: 3vh;">
+    <div class="row col-md-12" style="display:flex;flex-direction: column;gap: 20px;height: 10vh;">
+      <div>
+        <div class="col-md-5" style="display: flex; gap: 10px;height:10vh">
+          <mat-checkbox [checked]="webChecked" (change)="onWebCheckboxChange($event)">
+            <div>
+              <mat-label style="display: inline-block;">Web</mat-label>
+              <p style="margin: 0; font-size: small;">(Inventory displayed in browsers)</p>
+            </div>
+          </mat-checkbox>
+        </div>
+        <div class="col-md-5" style="display: flex; gap: 10px;">
+          <mat-checkbox [checked]="appChecked" (change)="onAppCheckboxChange($event)">
+            <div>
+              <mat-label style="display: inline-block;">App</mat-label>
+              <p style="margin: 0; font-size: small;">(Inventory displayed in apps)</p>
+            </div>
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

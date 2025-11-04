@@ -1,0 +1,53 @@
+<div class="header accent p-16 p-sm-24" fxLayout="column" fxLayoutAlign="center center">
+    <div mat-dialog-actions align="end">
+        <button mat-button style="font-size: medium;" (click)="onNoClick()">X</button>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="center center">
+        <div class="logo">
+            <h2 style="text-align: center; font-size: x-large; margin-top: -10px">
+                Bulk Location Selection
+            </h2>
+        </div>
+    </div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <br>
+        <textarea style="float: center; margin: 0 auto; font-size: large" #searchInput
+            style="width: 300px; height: 150px; font-size: large;" (ngModelChange)="onChangeInputLocations()"
+            [(ngModel)]="textareaValue" name="textarea" placeholder="Enter location"></textarea>
+        <br>
+        <br>
+        <button mat-raised-button color="accent" (click)="getList()">Get List</button>
+        <br>
+        <br>
+        <div class="spinner-wrapper" *ngIf="dispSpinner">
+            <div style="display: flex;flex-direction: column; align-items: center;">
+                <span style="font-size: large;">Fetching the Locations...</span>
+                <br>
+                <mat-spinner [diameter]="50"></mat-spinner>
+            </div>
+        </div>
+        <div id="error-message" style="color: red; font-size: large; margin-top: 20px;"></div>
+        <br>
+        <div *ngIf="!dispSpinner">
+            <table style="margin: 0 auto; border-collapse: collapse; width: auto;">
+                <tbody>
+                    <tr *ngFor="let item of selectedLocations; let i = index">
+                        <td style="padding: 4px; text-align: center; font-size: medium;">{{ item }}</td>
+                        <td>
+                            <button style="align-content: center;" mat-icon-button (click)="onclickRemove(i)"
+                                matTooltip="Click to Remove">
+                                <mat-icon>remove_circle</mat-icon>
+
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div  style="margin-top: 20px;">
+                <button mat-raised-button color="accent" (click)="onClickSave()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

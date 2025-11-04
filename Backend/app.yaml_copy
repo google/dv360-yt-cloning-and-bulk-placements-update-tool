@@ -1,0 +1,110 @@
+###############################################################
+#
+# SECURITY WARNING:
+# Do NOT expose sensitive values (API keys, service account emails, secrets, URLs, etc.) directly in this file for production use.
+# Use Google Secret Manager or a secure environment variable store for secrets and sensitive configuration.
+# Reference secrets in this file using environment variables that pull from Secret Manager at runtime.
+# Use placeholders for sensitive values in this sample file and instruct developers to set real values securely.
+#
+# INSTRUCTIONS FOR DEVELOPERS
+#
+# 1. Rename this file to 'app.yaml' before deploying to App Engine.
+# 2. Update all placeholder values (e.g., 'Your Project Id', 'your service name', 'Your Project number')
+#    with your actual project-specific values.
+# 3. Ensure the 'service_account' field matches the service account you want to use for App Engine.
+# 4. Adjust 'automatic_scaling' parameters as needed for your expected traffic and cost.
+# 5. Confirm that all static file paths match your build output structure.
+# 6. Update URLs (e.g., 'WORKER_URL', 'CLOUD_RUN_URL', 'SELF_BASE_URL') to match your deployed endpoints.
+# 7. For more details, refer to the README.md in the project root.
+###############################################################
+runtime: python310
+entrypoint: gunicorn -t 120 --limit-request-line 0 -b :$PORT -w 2 app:app --timeout 900
+service: <Your APP engine service>  
+env: standard
+instance_class: F4
+handlers:
+  - url: /api/.*
+    script: auto
+
+  - url: '/polyfills-([A-Za-z0-9]+\.js)'
+    static_files: dist/browser/polyfills-\1
+    upload: dist/browser/polyfills-.*\.js
+
+  - url: '/chunk-([A-Za-z0-9]+\.js)'
+    static_files: dist/browser/chunk-\1
+    upload: dist/browser/chunk-.*\.js
+
+  - url: '/main-([A-Za-z0-9]+\.js)'
+    static_files: dist/browser/main-\1
+    upload: dist/browser/main-.*\.js
+
+  - url: '/styles-([A-Za-z0-9]+\.css)'
+    static_files: dist/browser/styles-\1
+    upload: dist/browser/styles-.*\.css
+
+  - url: /assets/(.*)
+    static_files: dist/browser/assets/\1
+    upload: dist/browser/assets/.*\.png
+
+  - url: /
+    static_files: dist/browser/index.html
+    upload: dist/browser/index.html
+
+  - url: /(.*)
+    static_files: dist/\1
+    upload: dist/.*
+
+  - url: /favicon.ico
+    secure: always
+    redirect_http_response_code: '301'
+    http_headers:
+      Content-Type: image/x-icon
+    static_files: dist/browser/favicon.ico
+    upload: dist/browser/favicon.ico
+
+  - url: /login/.*
+    static_files: dist/browser/\1/index.html
+    upload: dist/browser/.*(/index.html)?
+
+  - url: .*
+    script: auto
+
+env_variables:
+  service: <YOUR_APP_ENGINE_SERVICE>
+  PROJECT_ID: <YOUR_PROJECT_ID>
+  TOOL_NAME_DV360: DV360 YT Setup
+  TOOL_VERSION_DV360: V1
+  service_name: displayvideo
+  api_version: v4
+  TOOL_AGENCY_NAME: <Your Agency Name>
+  bq_secret: <BQ_SECRET_NAME>
+  webclient_secret: <WEBCLIENT_SECRET_NAME>
+  project_number: <YOUR_PROJECT_NUMBER>
+  CLIENT_ID_NAME: <CLIENT_ID_SECRET_NAME>
+  CLIENT_SECRET_NAME: <CLIENT_SECRET_KEY_NAME>
+  DEVELOPER_TOKEN_NAME: <DEVELOPER_TOKEN_SECRET_NAME>
+  ENCRYPTION_KEY_NAME: <ENCRYPTION_KEY_SECRET_NAME>
+  APP_SECRET_KEY_NAME: <APP_SECRET_KEY_NAME>
+  DATASET_ID: video_campaign
+  TELEMETRY_TABLE_ID: telemetry
+  youtube_api_key_name: <YOUTUBE_API_KEY_NAME>
+  TASK_LOCATION: <Cloud Task Location>
+  TASK_QUEUE: <Queue name>
+  PENDING_BUCKET: <PENDING_BUCKET_NAME>
+  TABLE_NAME: <BigQuery table name>
+  SDF_JOBS_COLLECTION: <Firestore collection name>
+  WORKER_URL: <WORKER_URL>
+  SERVICE_ACCOUNT_EMAIL: <SERVICE_ACCOUNT_EMAIL>
+  CLOUD_RUN_URL: <CLOUD_RUN_URL>
+  SELF_BASE_URL: <SELF_BASE_URL>
+
+automatic_scaling:
+  min_idle_instances: automatic
+  max_idle_instances: automatic
+  min_pending_latency: automatic
+  max_pending_latency: automatic
+  max_concurrent_requests: 50
+  target_cpu_utilization: 0.65
+  min_instances: 1
+  max_instances: 20
+service_account: <YOUR_SERVICE_ACCOUNT>

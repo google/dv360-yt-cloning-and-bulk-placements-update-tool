@@ -1,0 +1,67 @@
+<div class="col-md-12 row" style="padding-top: 1vh;padding-left: 3vh;width: 101%; height:83vh">
+    <div  class="col-md-12" style="max-height: 72vh;">
+      <div class="col-md-12 listbox " style="height: 88%;">
+        <div class="col-md-12 row selected-header" style="margin:0">
+          <div class="col-md-12" style="font-size:15px; font-weight:bold;">Select the details</div>
+          </div>
+          <div class="col-md-12" style="height: 84%;overflow-x:hidden;">
+          <div class="d-flex align-items-center" style="padding-left:5vh;padding-top:4vh;">
+            <span style="font-size: 102%; font-weight: bolder;padding-right:6vh">Gender</span>
+            <div class="mt-2">
+              <mat-checkbox class="me-4" style="padding-right:2vh" *ngFor="let gender of genders" 
+              [value]="gender" 
+              [checked]="selectedGenders.includes(gender)" 
+              (change)="onChangeSelection($event, 'Demographic Targeting Gender', gender)" 
+              [disabled]="isDisabledCheckbox(selectedGenders, gender)">
+                {{ gender }}
+              </mat-checkbox>
+          </div>
+          </div>
+          <div  style="margin-top: 3vh;border:1px solid #dadce0"></div>
+  
+  
+          <div class="d-flex align-items-center" style="padding-left:5vh;padding-top:4vh;">
+            <span style="font-size: 102%; font-weight: bolder;padding-right:6vh">Age</span>
+            <div class="mt-2">
+              <mat-checkbox class="me-4" style="padding-right:2vh" *ngFor="let ageRange of ageRanges" 
+              [value]="ageRange" 
+              [checked]="selectedAgeRanges.includes(ageRange)"
+              (change)="onChangeSelection($event, 'Demographic Targeting Age', ageRange)"
+              [disabled]="isDisabledCheckbox(selectedAgeRanges, ageRange)">
+                {{ ageRange }}
+              </mat-checkbox>
+          </div>
+          </div>
+      
+        <div  style=" margin-top: 6vh;border:1px solid #dadce0"></div>
+
+      <div class="d-flex align-items-center" style="padding-left:5vh;padding-top:4vh;">
+        <span style="font-size: 102%; font-weight: bolder;padding-right:3vh">Parental Status</span>
+        <div class="mt-2">
+          <mat-checkbox class="me-4" style="padding-right:2vh" *ngFor="let status of parentalStatuses"
+            [value]="status"
+            [checked]="selectedParentalStatuses.includes(status)"
+            (change)="onChangeSelection($event, 'Demographic Targeting Parental Status', status)"
+            [disabled]="isDisabledCheckbox(selectedParentalStatuses, status)">
+            {{ status }}
+          </mat-checkbox>
+      </div>
+      </div>
+      <div  style="margin-top: 3vh;border:1px solid #dadce0"></div>
+      <div class="d-flex align-items-center" style="padding-left:5vh;padding-top:4vh;">
+        <span style="font-size: 102%; font-weight: bolder;padding-right:6vh">Household Income</span>
+        <div class="mt-2">
+          <mat-checkbox class="me-4" [ngStyle]="{'padding-right':i==0?'8vh':'5vh'}" *ngFor="let income of householdIncomeArry;let i=index;" 
+          [value]="income.value"
+          [checked]="selectedHouseholdIncomes.includes(income.value)"
+          (change)="onChangeSelection($event, 'Demographic Targeting Household Income', income.value)"
+          [disabled]="isDisabledCheckboxHousehold(selectedHouseholdIncomes, income.value)">
+          {{income.key}}
+          </mat-checkbox>
+      </div>
+      </div>
+    </div>
+  </div>
+
+
+

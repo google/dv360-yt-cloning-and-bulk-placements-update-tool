@@ -1,0 +1,207 @@
+/*
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+.example-tree-invisible {
+    display: none;
+  }
+  
+  .example-tree ul,
+  .example-tree li {
+    margin-top: 0;
+    margin-bottom: 0;
+    list-style-type: none;
+  }
+  
+  .crsr-point {
+    cursor: pointer;
+  }
+  
+  .example-tree .mat-nested-tree-node div[role="group"] {
+    padding-left: 24px;
+  }
+  
+  .example-tree div[role="group"]>.mat-tree-node {
+    padding-left: 40px;
+  }
+  
+  .icon-size {
+    font-size: 5px;
+  }
+  
+  .main-lga {
+    overflow-x: hidden;
+    height: 100%;
+  }
+  
+  .side-nav-separator {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    margin: 8px 20px 8px 24px;
+  }
+  
+  .header {
+    background: rgb(100, 160, 244);
+    color: black;
+    // text-align: center;
+    height: 60px;
+  
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      padding-left: 4px;
+    }
+  }
+  
+  .submit-button {
+    background-color: #1a73e8 !important;
+    color: #fff !important;
+  }
+  
+  .selected{
+    background-color: #d3e3fd; 
+  }
+  
+  :host::ng-deep {
+    .mat-tree-node {
+      border-left-width: 7px;
+      color: #333;
+      border-radius: 100px;
+      // &:hover{
+      //   background-color: rgba(60,64,67,.04);
+      //   border-radius: 100px;
+      // }
+   
+    }
+   
+    .mdc-text-field--filled:not(.mdc-text-field--disabled){
+      background-color: unset !important;
+    }
+  
+    .mat-drawer-inner-container {
+      overflow-x: hidden;
+      width: 485px !important;
+    }
+  
+    .mat-typography {
+      overflow: hidden;
+      width: 100%;
+    }
+  
+    .mat-tree {
+      background-color: unset;
+    }
+  }
+  
+  .spinner-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .first_wid {
+    width: 9.666667% !important;
+  }
+  
+  .text-subhead {
+  
+    font-size: 13px;
+    font-weight: 500;
+    font-family: sans-serif;
+    font-size: 13px;
+    font-family: sans-serif;
+  }
+  
+  .left-side-menu {
+    height: 100% !important;
+    overflow-x: hidden;
+    background-color: #f1f3f4;
+  }
+  
+  .text-mainhead {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  
+  .add-group {
+    .text-mainhead {
+      font-size: 13px;
+      font-family: sans-serif;
+      font-weight: 500;
+    }
+  
+    .side-nav-separator {
+      border-bottom: none !important;
+    }
+  }
+  
+  mat-icon {
+    height: 1em;
+    line-height: 1;
+    user-select: none;
+    width: 1em;
+    color: #5f6368;
+    font-size: 22px;
+  }
+  
+  .right-side-nav {
+    overflow-x: hidden;
+    height: 100%;
+  }
+  
+  .menu-bar-icon {
+    padding-top: 3vh;
+    cursor: pointer;
+    font-size: 4vh;
+    color: white;
+    padding-bottom: 8vh;
+  }
+  .listbox{
+  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  height: 70vh;
+  overflow-x: hidden;
+  
+}
+
+.inclusion-listbox{
+  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  overflow-x: hidden;
+  
+}
+.ad-mat-chip{
+  width: 95%;
+  margin: 6px  7px; 
+}
+.io-mat-chip{
+  width: 100%;
+  margin: 6px  0px;
+}
+.exclusion-listbox{
+  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  overflow-x: hidden;
+}
+
+.selected-header{
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  border-bottom: 1px solid #dadce0;
+  min-height: 48px;
+}

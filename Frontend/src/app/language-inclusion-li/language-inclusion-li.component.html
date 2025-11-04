@@ -1,0 +1,105 @@
+<div class="row col-md-17">
+
+    <div class="col-md-12 row " style="padding-left: 3vh;" [ngStyle]="{'padding-top': ioRouterFlag ? '3vh' : '0vh'}">
+        <div class="col-md-12 row ct-end" style="margin: 0;padding-right: 0vh;" *ngIf="!ioRouterFlag">
+            <div class="ct-end col-md-4">
+                <span [ngStyle]="{'color': isExclusion ? 'gray' : 'black'}" class="incClass">Inclusion</span>&nbsp;
+
+                <div class="form-check form-switch">
+                    <input class="form-check-input" (change)="onToggleChange($event)" [(ngModel)]="isExclusion"
+                        [disabled]="selectedLanguages.length> 0 || selectedLanguagesExclusion.length > 0"
+                        type="checkbox" role="switch" id="flexSwitchCheckDisabled">
+                    <span [ngStyle]="{'color': isExclusion ? 'black' : 'gray'}" class="incClass">Exclusion</span>&nbsp;
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="col-md-12 listbox" [ngStyle]="{'height':ioRouterFlag?'69vh':'60vh'}">
+
+                <div class="col-md-12 row input-group mb-3" style="padding-left: 23px;padding-top: 7px;">
+
+                    <input type="text" class="form-control serach-input" (input)="applyFilter($event)"
+                        placeholder="Search for Language">
+
+                </div>
+                <div class="col-md-12 row" style="
+               height: 83%;
+               overflow-x: hidden;
+           ">
+
+                    <div class="col-md-12">
+                        <mat-option *ngFor="let language of filteredLanguages" (click)="onOptionClick(language)">
+                            <div>
+                                <mat-checkbox *ngIf="prefillingDetails.calledFrom != 'IO'"
+                                    [checked]="selectedLanguages && selectedLanguages.length > 0 && selectedLanguages.includes(language['code'])"
+                                    (change)="checkboxLanguageChanges($event, language['code'])"
+                                    (click)="$event.stopPropagation()"></mat-checkbox>
+                                <mat-checkbox *ngIf="prefillingDetails.calledFrom == 'IO'"
+                                    [checked]="(selectedLanguages && selectedLanguages.length > 0)? selectedLanguages.includes(language['code']) : (selectedLanguagesExclusion && selectedLanguagesExclusion.length > 0 && selectedLanguagesExclusion.includes(language['code']))"
+                                    (change)="checkboxLanguageChanges($event, language['code'])"
+                                    (click)="$event.stopPropagation()"></mat-checkbox>
+                                <span style="font-size: 13px;color: black;">{{ language['name'] }}</span>
+                            </div>
+                        </mat-option>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+
+            <div class="col-md-12 listbox" [ngStyle]="{'height':ioRouterFlag?'69vh':'60vh'}">
+                <div class="col-md-13 row selected-header" style="margin:0">
+                    <div class="col-md-6" style="padding-left: 2px">
+                        <span class="heading" *ngIf="!ioRouterFlag">{{selectedLanguages.length}} Selected</span>
+                        <span class="heading" *ngIf="ioRouterFlag && !isExclusion">{{selectedLanguages.length}}
+                            Selected</span>
+                        <span class="heading" *ngIf="ioRouterFlag && isExclusion">{{selectedLanguagesExclusion.length}}
+                            Selected</span>
+                    </div>
+                    <div style="margin-left: 5vh; padding-right: 0vh;" class="ct-end col-md-3" *ngIf="ioRouterFlag">
+                        <span [ngStyle]="{'color': isExclusion ? 'gray' : 'black'}"
+                            class="incClass">Inclusion</span>&nbsp;
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" (change)="onToggleChange($event)" [(ngModel)]="isExclusion"
+                                [disabled]="selectedLanguages.length> 0 || selectedLanguagesExclusion.length > 0"
+                                type="checkbox" role="switch" id="flexSwitchCheckDisabled">
+                            <span [ngStyle]="{'color': isExclusion ? 'black' : 'gray'}"
+                                class="incClass">Exclusion</span>&nbsp;
+                        </div>
+                    </div>
+                    <div [ngClass]="ioRouterFlag ? 'col-md-2' :'col-md-6 ct-end'">
+                        <a class="clear-all-text" style="font-size: 13px;" (click)="ClearAll()">Clear All
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-12" style="overflow-x: hidden;" [ngStyle]="{'height':ioRouterFlag?'57vh':'46vh'}">
+                    <mat-chip-row
+                        *ngFor="let item of (ioRouterFlag ? (isExclusion ? selectedLanguagesExclusion : selectedLanguages) : selectedLanguages)"
+                        style="margin: 6px 5px;" (removed)="remove(item)">
+                        <div class="col-md-12 row sp-bt">
+                            <div class="col-md-10" style="font-size: 11px;display: flex;">
+                                {{ getLangName(item) }}&nbsp; <mat-icon style="font-size: 16px;" matChipRemove
+                                    title="Click Here to Remove ">cancel</mat-icon>
+                            </div>
+                        </div>
+                    </mat-chip-row>
+                </div>
+
+                <div class="col-md-12" style="font-size: 12px; padding: 4px;">
+                    <span *ngIf="isExclusion && selectedLanguagesExclusion.length > 0; else inclusionNote">
+                        <span style="font-weight: bold;">Note:</span>
+                        Clear All the values selected under Exclusion to switch to Inclusion
+                    </span>
+                    <ng-template #inclusionNote>
+                        <span *ngIf="!isExclusion && selectedLanguages.length > 0">
+                            <span style="font-weight: bold;">Note:</span>
+                            Clear All the values selected under Inclusion to switch to Exclusion
+                        </span>
+                    </ng-template>
+                </div>
+            </div>
+
+        </div>
+    </div>

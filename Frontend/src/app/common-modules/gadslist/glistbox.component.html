@@ -1,0 +1,111 @@
+<div class="col-md-12 row " style="padding-top: 2vh;padding-left: 1vh;width: 102%;">
+
+  <div *ngIf="incListFlag" [ngClass]="!isExclusionVisible? 'col-md-12' :'col-md-6'">
+    <div class="col-md-12 listbox"  [ngStyle]="{'height':incHeight}" >
+    <div class="col-md-13 row selected-header">
+      <div class="col-md-5 dp-fx al-ct">
+        <span class="heading"> Included ({{inclusionList.length}}/{{maxSize}})</span>
+        </div>
+         
+      
+      <div class="col-md-4 ct-end">
+        <a class="clear-all-text" (click)="clearAll(true)">Clear All </a>
+      </div>
+  
+    </div>
+  
+      <div class="col-md-12"  style="height: 89%">
+          <textarea appNoTextInput (keyup)="onKeyUp($event,'inc')" [attr.placeholder]="placeHolderText" [ngStyle]="{'width':width}" [disabled]="isTextAreaVisible" [(ngModel)]="incTextAreaValue" 
+          name="messageTextArea" style="height: 24%;" [attr.rows]="maxLines">
+           </textarea>
+           <div class="col-md-12" *ngIf="!isVaidateBtnDown" style="justify-content: end;display:flex;padding-right:5px">
+            <button class="btn btn-primary" style="font-size: 9px;" *ngIf="validIdFlag" (click)="validateIds(inclusionList,'inc')" >Validate</button>
+          </div>
+           <div class="col-md-12" style=" overflow-x: hidden;" [ngStyle]="{'height':matChipAreaHeight}">
+           <mat-chip-row *ngFor="let item of inclusionList"
+             style="margin: 6px 5px" (removed)="removeInc(item)" >
+             <div class="col-md-12 row sp-bt">
+               <div class="col-md-10 al-ct dp-fx" style="font-size: 11px;">
+                 {{ item }} &nbsp;  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove">cancel</mat-icon>
+               </div>
+             </div>
+           </mat-chip-row>
+         </div>
+         <div class="col-md-12" *ngIf="isVaidateBtnDown" style="justify-content: end;display:flex;padding-right:5px">
+          <button class="btn btn-primary" *ngIf="validIdFlag" (click)="validateIds(inclusionList,'inc')" >Validate</button>
+        </div>
+      </div>
+      </div>
+      </div>
+  
+      <div *ngIf="isExclusionVisible" [ngClass]="!incListFlag? 'col-md-12 row' :'col-md-6'"    [ngStyle]="{'height':excHeight}">
+  
+        <div class="listbox" [ngClass]="!incListFlag? 'col-md-6' :'col-md-12'" [ngStyle]="{'height': negativekeywordFlag ?(incListFlag?'42vh':nkwHeight):excHeight}" >
+          <div class="col-md-12 row selected-header" >
+            <div class="col-md-5 dp-fx al-ct">
+              <span class="heading"> Excluded ({{exclusionList.length}}/{{maxSize}})</span>
+            </div>
+            <div class="col-md-3" *ngIf="!isVaidateBtnDown">
+              <button class="btn btn-primary" style="font-size: 9px;" *ngIf="validIdFlag" (click)="validateIds(exclusionList,'exc')" >Validate</button>
+            </div>
+            
+            <div class="col-md-4 ct-end">
+              <a class="clear-all-text" (click)="clearAll(false)">Clear All </a>
+            </div>
+        
+          </div>
+       <div  class="col-md-12" [ngStyle]="{'height': negativekeywordFlag ? (!incListFlag? '89%' :'unset') : '89%'}">
+              <textarea  (keyup)="onKeyUp($event,'exc')" [attr.placeholder]="placeHolderText" [ngStyle]="{'height':(!incListFlag?'24%':excTextAreHeight),'width':(!incListFlag?'98%':width)}"[(ngModel)]="excTextAreaValue" name="messageTextArea"  [attr.rows]="maxLines" > 
+              </textarea>
+              <div class="col-md-12" style="overflow-x: hidden;"  [ngStyle]="{'height': negativekeywordFlag ? (!incListFlag? '38vh' :'16vh') : matChipAreaHeight}">
+                <mat-chip-row *ngFor="let item of exclusionList"
+                  style="margin: 6px 5px" (removed)="removeExc(item)" >
+                  <div class="col-md-12 row sp-bt">
+                    <div class="col-md-10" style="font-size: 11px;display: flex;">
+                      {{ item }} &nbsp;  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove">cancel</mat-icon>
+                    </div>
+                  </div>
+                </mat-chip-row>
+              </div>
+              <div class="col-md-12" *ngIf="isVaidateBtnDown" style="justify-content: end;display:flex;padding-right:5px">
+                <button class="btn btn-primary"  (click)="validateIds(exclusionList,'exc')" >Validate</button>
+              </div>
+        
+      </div>
+      </div>
+  
+         <div [ngClass]="!incListFlag? 'col-md-6' :'col-md-12 pt-1'" >
+         <div class="listbox" *ngIf="negativekeywordFlag" [ngClass]="!incListFlag? 'col-md-12 excnkb' :'col-md-12 nkb'"   [ngStyle]="{'height':nkwHeight}" >
+          <div class="col-md-12 row selected-header">
+            <div class="col-md-12" style="padding-top: 2vh;">
+              <span class="heading"> Negative Keyword List
+               
+              </span>
+            </div>
+            <div class="col-md-12">
+            <ng-container *ngIf="targetingData['negativeKeywordList'].length == 0">
+              (
+              <mat-icon class="nkw-war" >warning</mat-icon><span style="font-size: 11px;
+  color: #e37400;">Selection of the Negative KW list is highly recommended</span>
+              )
+              </ng-container>
+              </div>
+            <div>
+              
+            </div>
+          </div>
+          <mat-list *ngFor="let item of negativeKeywordList" style="padding: 0vh 0vh;">
+            <div>
+              <mat-checkbox [checked]="targetingData['negativeKeywordList'].includes(item.negativeKeywordListId)" (change)="checkboxkeywordChanges($event.checked,item.negativeKeywordListId)">
+               <span style="cursor: auto;font-size: 14px;">{{ item.displayName }}</span>
+              </mat-checkbox>
+                </div>
+              </mat-list> 
+      
+      </div>
+      </div>
+      </div>
+  </div>
+  <div class="loading-indicator" *ngIf="loader">
+    <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+  </div>

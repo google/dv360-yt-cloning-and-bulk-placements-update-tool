@@ -1,0 +1,82 @@
+
+<div class="row col-md-12 ct-end pd-top">
+  <div class='col-md-3' style="display:flex; align-items:center;">
+          <button class="btn btn-primary" style="width: 100%;" (click)="addBulk()" >Add Bulk {{toggleBtn ? 'Exclusion':'Inclusion'}} </button>
+         
+  </div>
+ </div> 
+  <div class="col-md-12 row " style="padding-top: 1vh; padding-left: 0vh;">
+    
+    <div class="col-md-6">
+      <div class="col-md-12 listbox " [ngStyle]="{'height':height}">
+        <div class="col-md-12 row input-group mb-3" style="padding-left: 23px;padding-top: 7px;">
+                     
+          <input type="text" class="form-control serach-input"  [formControl]="itemControl"
+          [placeholder]="placeHolder">
+         
+      </div>
+        <div class="col-md-12 row" style="height: 83%;overflow-x: hidden;">
+          <div class="col-md-12">
+            <mat-option
+              *ngFor="let item of (!toggleBtn ? inclusionList : exclusionList)"
+              [disabled]="setDisabled(item.name,(!toggleBtn ? exlusionValues : inclusionValues))">
+              <div>
+                <mat-checkbox [checked]="setCheckbox(item.name,(!toggleBtn ? inclusionValues : exlusionValues))" (change)="toggleSelectionCheckbox(item,$event)"
+                  (click)="$event.stopPropagation()">
+                  <span style="cursor: auto;font-size: 14px;">{{ item.name }} </span>&nbsp;
+             
+
+                </mat-checkbox>
+              </div>
+              <div mat-line>
+                <span style="color: gray; font-size: 13px;">{{ item.displayName }}</span>
+            </div>
+            </mat-option>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="col-md-6 listbox" style="overflow-x: hidden;" [ngStyle]="{'height':height}">
+      <div class="col-md-13 row selected-header">
+        <div class="col-md-3" style=" padding-left: 2px;">
+          <span class="heading">{{(!toggleBtn? inclusionValues?.length:exlusionValues?.length)}} Selected</span>
+        </div>
+        <div style="margin-left: 5vh;padding-right: 0vh;" 
+        class="ct-end col-md-4"
+      >
+        <span class="incClass">Inclusion</span>&nbsp;
+        <mat-slide-toggle
+          [checked]="toggleBtn"
+          (change)="toggleInclusionOrExclusion($event.checked)"
+          >Exlusion</mat-slide-toggle
+        >
+      </div>
+        <div class="col-md-3 clearallpadio">
+          <a class="clear-all-text"  (click)="clearAll()" >Clear All </a>
+        </div>
+     
+      </div>   
+      <div
+      class="col-md-12">
+      <mat-chip-row  *ngFor="let item of  (!toggleBtn? inclusionValues:exlusionValues)"
+        style="margin: 6px 5px"
+        (removed)="remove(item)"
+      >
+        <div class="col-md-12 row sp-bt">
+          <div class="col-md-10" style="font-size: 11px;display: flex;">
+            {{ item.label }} &nbsp;  <mat-icon style="font-size: 16px;" matChipRemove title="Click Here to Remove "
+            >cancel</mat-icon
+          >
+          </div>
+
+         
+        </div>
+      </mat-chip-row>
+    </div>
+    </div>
+  </div>
+  <div class="loading-indicator" *ngIf="isloader">
+    <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+  </div>

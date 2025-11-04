@@ -1,0 +1,204 @@
+/*
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+.grid-container-one {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-gap: 2px;
+}
+
+.grid-container-two {
+  display: flex;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2px;
+}
+
+.grid-container-three {
+  display: flex;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2px;
+}
+
+.grid-container-four {
+  display: flex;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 2px;
+}
+
+.grid-item {
+  padding: 2px;
+}
+
+.mat-tooltip {
+  white-space: pre-line !important;
+}
+
+.logo{
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.right-side-nav{
+  overflow-y: none;
+}
+
+
+.header {
+  width: 108%;
+  background: #fafafb;
+  color: black;
+  padding: 10px;
+  text-align: center;
+  height: 51px;
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    padding-left: 4px;
+  }
+}
+
+mat-panel-description {
+  display: flex;
+  align-items: center;
+}
+
+mat-panel-description mat-icon {
+  margin-left: auto;
+}
+
+.top-right-button {
+  padding-top: 60px;
+  padding-left: 500px;
+}
+
+.mb-2 {
+  margin-bottom: 16px;
+}
+
+.submit-button {
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  align-self: flex-end;
+  border-radius: 8px;
+  width: 10%;
+  background: #1a73e8;
+  color: #fff;
+}
+.warning-message {
+  text-align: center;
+  font-size: 15px;
+  color: red
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.option-text {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.id {
+  color: grey;
+  font-size: 0.9em;
+}
+
+:host::ng-deep{
+  .mat-mdc-tab-body-wrapper{
+    width: 100%;
+    margin: 13px;
+    height: 80%;
+  }
+  .mat-mdc-tab-group{
+    margin-left: -12px;
+    width: 100%;
+  }
+  .mdc-tab-indicator--active{
+    border-radius: 0rem 0.875rem 0rem 0rem;
+    background: #1A73E8;
+  }
+  .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label{
+    color: #fff;
+  }
+  .mat-mdc-tab .mdc-tab-indicator__content--underline{
+    border-color: #1A73E8;
+  }
+
+  .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle::after{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:hover:not(:focus):not(:active) .mdc-switch__track::after {
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:focus:not(:active).mdc-switch__track::after{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:focus:not(:active).mdc-switch__track::before{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled .mdc-switch__track::after{
+    background-color:    #1A73E8 !important;
+    &:hover{
+      background-color:  #1A73E8 !important;
+    }
+  }
+}
+
+mat-form-field {
+  width: 100%;
+  position: relative;
+}
+mat-error {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  font-size: 12px;
+  color: red;
+}
+.formStyle{
+  border-radius: 8px;
+
+  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.25);
+
+}
+.adform{
+overflow-x: hidden;
+height: 71vh;
+margin: 3px;
+width: 101%;
+}
+.lineform{
+overflow-x: hidden;
+height: 64vh;
+margin: 0px;
+width: 100%;
+}
+
+.greyed-out {
+  color: grey;
+  pointer-events: none;
+}

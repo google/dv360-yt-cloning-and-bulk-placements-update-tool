@@ -1,0 +1,16 @@
+<div class="col-md-12 row device-ui">
+  <div class="col-md-12 row selected-header" style="margin:0">
+    <div class="col-md-5" style="font-size:15px; font-weight:bold;">  Select Device Type</div>
+   
+    </div>
+    
+<div class="row" style="padding-top: 3vh;" [ngStyle]="{'height':ioRouterFlag ? '61vh':'52vh'}">
+  <div class="row col-md-12" style="height: 10vh;">
+    <div *ngFor="let device of devices">
+      <mat-checkbox [(ngModel)]="device.checked" (change)="onDeviceChange()" [disabled]="device.disabled">
+        {{ device.name }}
+      </mat-checkbox>
+    </div>
+  </div>
+</div>
+</div>

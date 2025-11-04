@@ -1,0 +1,49 @@
+<div class="page-container">
+    <div class="outer-container row col-md-12">
+        <div class="logo">Select Partner and Advertiser</div>
+
+        <div class="row col-md-12 ct-st" style="padding-bottom: 4vh">
+            <mat-label class="onboardlabel">Select Partner
+                <span class="required">*</span>
+            </mat-label>
+            <div class="col-md-5">
+                <ng-select [items]="partnerList" [clearable]="true" [(ngModel)]="partnerValue" (change)="onPartnerChange($event)"  bindLabel="name" 
+                    placeholder="Search by Partner Name or Select Partner from the drop down">
+                </ng-select>
+            </div>
+        </div>
+
+        <div class="row col-md-12 ct-st" *ngIf="partnerNameFlag" style="padding-bottom: 4vh" >
+            <mat-label class="onboardlabel">Partner Name
+            </mat-label>
+            <div class="col-md-5">
+                <input type="email" class="form-control" id="exampleInputEmail1" disabled disaria-describedby="emailHelp" [(ngModel)]="AdvPartName">
+            </div>
+        </div>
+
+        <div class="row col-md-12 ct-st" *ngIf="advertiserList && advertiserList.length > 0">
+            <mat-label class="onboardlabel">Select Advertiser
+                <span class="required">*</span>
+            </mat-label>
+            <div class="col-md-5">
+                <ng-select [items]="advertiserList" [clearable]="true" (change)="onAdvertiserChange($event)" [(ngModel)]="advertiserValue"  bindLabel="name" 
+                    placeholder="Search by Advertiser Name or Select Advertiser from the drop down">
+                </ng-select>
+            </div>
+        </div>
+       
+        <div class="row col-md-6" style="gap: 5px;padding-top: 4vh;justify-content: center;">
+            <div class="col-md-3">
+                <button class="btn-primary btn reset-btn" (click)="resetOptions()"> Reset</button>
+                </div>
+            <div class="col-md-3">
+            <button class="btn-primary btn" style="width: 100%;"  [disabled] ="checkContinueBtnDis()" (click)="redirectToDashboardPage()"> Continue</button>
+        </div>
+            
+        </div>
+    </div>
+
+    <div class="loading-indicator" *ngIf="loader">
+    <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+  </div>
+</div>

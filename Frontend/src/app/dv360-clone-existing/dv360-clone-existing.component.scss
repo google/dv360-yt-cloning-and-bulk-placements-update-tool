@@ -1,0 +1,203 @@
+/*
+Copyright 2025 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+.header {
+  background: rgb(100, 160, 244);
+  color: black;
+  padding: 10px;
+  text-align: center;
+  height: 102px;
+
+
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    padding-left: 4px;
+    padding-top: 20px;
+  }
+}
+
+
+.sizer {
+  margin-left: 110px;
+}
+
+
+.form-nav {
+  border-radius: 8px;
+  background-color: #fff;
+  filter: drop-shadow(0px 9px 30px rgba(0, 0, 0, 0.30));
+  margin: 29px 0 7px 6px;
+  border: 1px solid #dadce0;
+  padding: 4vh 5vh 6vh 9vh;
+}
+
+
+.main-lga {
+  overflow-x: hidden;
+  height: 100%;
+  background: #f1f3f4;
+}
+
+
+
+
+
+
+.grid-container-four {
+  display: flex;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 2px;
+}
+
+
+
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24
+}
+
+
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 50%;
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+
+.frequencyStyle {
+  width: 12vh;
+  height: 9vh;
+}
+
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: none;
+  pointer-events: none
+}
+
+
+.formStyle{
+  border-radius: 8px;
+
+  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.25);
+
+}
+
+
+.backdrop.loading {
+  display: block;
+  pointer-events: none;
+}
+
+
+
+
+mat-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: #fff;
+}
+
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+:host::ng-deep {
+  .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+    height: 6vh;
+  }
+
+
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    padding-bottom: 19px !important;
+    padding-top: 9px !important;
+    padding-right: 55px;
+    padding-left: 0px;
+  }
+  .mdc-text-field--outlined .mat-mdc-form-field-infix, .mdc-text-field--no-label .mat-mdc-form-field-infix{
+    padding-top: 8px !important;
+  }
+
+  .mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle::after{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:hover:not(:focus):not(:active) .mdc-switch__track::after {
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:focus:not(:active).mdc-switch__track::after{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled:focus:not(:active).mdc-switch__track::before{
+    background-color:  #1A73E8 !important;
+  }
+  .mdc-switch:enabled .mdc-switch__track::after{
+    background-color:    #1A73E8 !important;
+    &:hover{
+      background-color:  #1A73E8 !important;
+    }
+  }
+}
+
+.toggle-name{
+  margin: 0;
+  align-items: center;
+  color: #1A73E8;
+  font-weight: 700;
+  padding: 5px;
+  background-color: #fff;
+}
+
+
+.input-group-text-date {
+  display: flex;
+  align-items: center;
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--bs-body-color);
+  text-align: center;
+  white-space: nowrap;
+}
+
+
+.freq-exp{
+  display: flex;
+  padding-left: 0vh;
+  padding-bottom: 4vh;
+}

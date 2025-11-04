@@ -1,0 +1,298 @@
+<div class="row col-md-12 page-header">
+  <div style="font-size: 16px;" class="col-md-12 label-header">
+    <span class="p-1">Campaign Setup</span>
+  </div>
+</div>
+
+
+<div class="row col-md-12 breadcrumbs">
+  Home > {{ partnerName }} > {{ advertiserName }} > Campaign Setup
+</div>
+
+
+<div *ngIf="!campaignListFlag" class="row" style="margin: 0;justify-content: center;">
+  <div class="row col-md-12" style="
+justify-content: end;
+align-items: center;
+">
+
+
+    <div *ngIf="campaignListFlag">
+      <div class="loading-indicator">
+        <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+      </div>
+    </div>
+
+
+    <div *ngIf="!populateFlag && showForm" class="row col-md-12 form-nav">
+      <div class="col-md-12 ct-st" style="padding-bottom: 3vh;">
+        <form [formGroup]="campaignForm" (ngSubmit)="onSubmit()" style="width: 100%;">
+          <div class="row col-md-12" style="padding-top:2vh">
+            <div class="grid-container-one col-md-6">
+              <div class="form-group">
+                <label for="displayName"  style="font-size: 13px; font-weight: bold">Campaign Name</label>
+                <span style="color: red">*</span>
+                <input type="text" style="font-size: 15px" class="form-control formStyle" id="displayName"
+                  placeholder="Enter Campaign Name" formControlName="displayName">
+                <mat-error style="font-size: 12px; color: red"
+                  *ngIf="campaignForm.get('displayName').hasError('required')">
+                  Campaign Name is Required!
+                </mat-error>
+                <mat-error style="font-size: 12px; color: red"
+                  *ngIf="campaignForm.get('displayName').hasError('nameExists')">
+                  Campaign name already exists for this advertiser.
+                </mat-error>
+              </div>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="entityStatus" style="font-size: 13px; font-weight: bold">Status</label>
+              <span style="color: red">*</span>
+              <select style="font-size: 15px" class="form-select formStyle" id="entityStatus" placeholder="Select status"
+                formControlName="entityStatus">
+                <option style="font-size: 15px;">Active</option>
+                <option style="font-size: 15px;">Paused</option>
+              </select>
+            </div>
+ 
+          </div>
+          <div class="row col-md-12" style="padding-top:2vh">
+            <div class="form-group col-md-3">
+              <label for="displayName" style="font-size: 13px; font-weight: bold">Start Date</label>
+              <span style="color: red">*</span>
+              <input type="date" class="form-control formStyle" formControlName="startDate" placeholder="Start Date"
+              id="birthday"
+              name="birthday" />
+              <div class="invalid-feedback" *ngIf="campaignForm.get('startDate')?.hasError('required')">
+                Start date is required
+              </div>
+              <div class="invalid-feedback" *ngIf="campaignForm.get('startDate')?.hasError('startDateInvalid')">
+                Start date is before today
+              </div>
+              <div class="invalid-feedback" *ngIf="campaignForm.get('startDate')?.hasError('startAfterEnd')">
+                Start date is after end date
+              </div>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="displayName" style="font-size: 13px; font-weight: bold">End Date</label>
+              <input type="date" class="form-control formStyle"    formControlName="endDate" placeholder="End Date"
+              id="birthday"
+              name="birthday" />
+              <div class="invalid-feedback" *ngIf="campaignForm.get('endDate')?.hasError('required')">
+                End date is required
+              </div>
+              <div class="invalid-feedback" *ngIf="campaignForm.get('endDate')?.hasError('endBeforeStart')">
+                End date is before start date
+              </div>
+            </div>
+         
+            <div class="form-group col-md-3">
+              <label for="budget" style="font-size: 13px; font-weight: bold">Planned Spend</label>
+              <input style="font-size: 15px;" type="number" class="form-control formStyle" id="budget"
+                placeholder="Enter Planned Spend" formControlName="budget"  (keydown)="restrictPositiveIntegerInput($event)"
+                (paste)="handlePaste($event, 'budget')">
+              <mat-error style="font-size: 12px; color: red" style="font-size: 12px"
+                *ngIf="campaignForm.get('budget').hasError('required')">
+                Planned Spend is Required!
+              </mat-error>
+            </div>
+          </div>
+          <div class="row col-md-12" style="padding-top:2vh;">
+
+
+            <div class="grid-container-one col-md-3">
+              <div class="form-group">
+                <label for="campaignGoal" style="font-size: 13px; font-weight: bold">Campaign Goals</label>
+                <span style="color: red">*</span>
+                <select style="font-size: 15px;" class="form-select formStyle" id="campaignGoal"
+                  placeholder="Select campaign goals" formControlName="campaignGoal">
+                  <option value="CAMPAIGN_GOAL_TYPE_BRAND_AWARENESS" style="font-size: 15px;">
+                    Raise awareness of a brand or product
+                  </option>
+                  <option value="CAMPAIGN_GOAL_TYPE_APP_INSTALLS" style="font-size: 15px;" [disabled]="true">
+                    Drive app installs or engagements
+                  </option>
+                  <option value="CAMPAIGN_GOAL_TYPE_ONLINE_ACTION" style="font-size: 15px;" [disabled]="true">
+                    Drive online action or visits
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="performanceGoal" style="font-size: 13px; font-weight: bold">KPI Goals</label>
+              <span style="color: red">*</span>
+              <select style="font-size: 15px;" (change)="onKpiTypeChange($event)" class="form-select formStyle" id="performanceGoal" placeholder="Select KPI goals"
+                formControlName="performanceGoal">
+                <option style="font-size: 15px;">CPM</option>
+                <option style="font-size: 15px;">CPC</option>
+                <option style="font-size: 15px;">CTR</option>
+                <option style="font-size: 15px;">Viewability</option>
+              </select>
+              <mat-error style="font-size: 12px; color: red" style="font-size: 12px"
+                *ngIf="campaignForm.get('performanceGoal').hasError('required')">
+                KPI Goal is Required!
+              </mat-error>
+            </div>
+            <div class="form-group col-md-3">
+              <div *ngIf="!showKpiAmountMicros">
+                <label for="performanceGoalPercentageMicros" style="font-size: 13px; font-weight: bold">KPI Value (%)</label>
+                <span style="color: red">*</span>
+                <input style="font-size: 15px;" type="number" min="0" class="form-control formStyle"
+                  id="performanceGoalPercentageMicros" placeholder="Enter KPI value"
+                  formControlName="performanceGoalPercentageMicros"
+                  (keydown)="restrictPositiveIntegerInput($event)"
+                  (paste)="handlePaste($event, 'performanceGoalPercentageMicros')">
+              </div>
+
+
+              <div *ngIf="showKpiAmountMicros">
+                <label for="performanceGoalAmountMicros" style="font-size: 13px; font-weight: bold">KPI Value ({{currencyCode |currencySymbol}})</label>
+                <span style="color: red">*</span>
+                <input style="font-size: 15px;" type="number" min="0" class="form-control formStyle"
+                  id="performanceGoalAmountMicros" placeholder="Enter KPI value"
+                  formControlName="performanceGoalAmountMicros"
+                  (keydown)="restrictPositiveIntegerInput($event)"
+                  (paste)="handlePaste($event, 'performanceGoalAmountMicros')">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-container-one">
+            <div class="grid-item" style="width: 188px; padding-top: 20px;">
+              <span class="toggle-name">Frequency Cap</span>
+              <mat-slide-toggle [checked]="frequencyCapFlag" (change)="onFrequencyCapToggle($event)">
+              </mat-slide-toggle>
+            </div>
+          </div>
+          <br>
+
+          <div class="row col-md-12" style="gap: 0vh; padding-left: 11px">
+            <ng-container *ngIf="frequencyCapFlag">
+              <div
+                class="col-md-2"
+                style="
+                  padding-left: 0vh;
+                  padding-right: 0vh;
+                  width: 10%;
+                  font-size: 13px;
+                  font-weight: bold;
+                  padding-top: 10px;
+                  margin-bottom: 0;
+                "
+              >
+                Limit Frequency to
+              </div>
+              <div class="col-md-2" style="padding-left: 0vh; padding-top: 5px; margin-bottom: 0;">
+                <input
+                  style="font-size: 15px"
+                  type="number"
+                  min="0"
+                  class="form-control formStyle"
+                  id="maxImpressions"
+                  formControlName="maxImpressions"
+                  placeholder="Enter value"
+                  (keydown)="restrictPositiveIntegerInput($event)"
+                  (paste)="handlePaste($event, 'maxImpressions')"
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    campaignForm
+                      .get('maxImpressions')
+                      ?.hasError('required') &&
+                    (campaignForm.get('maxImpressions')?.touched ||
+                    campaignForm.get('maxImpressions?.dirty'))
+                  "
+                >
+                  Required!
+                </div>
+              </div>
+              <div
+                *ngIf="!isLifetime"
+                class="col-md-3"
+                style="display: flex; padding-left: 0vh; padding-bottom: 4vh; padding-top: 5px; margin-bottom: 0;"
+              >
+                <span style="width: 35%; font-size: 13px; font-weight: bold; padding-top: 8px; margin-bottom: 0;">
+                  Exposures per
+                </span>
+ 
+                <select
+                  style="font-size: 15px; width: 67%; margin-bottom: 0;"
+                  class="form-select formStyle"
+                  id="timeUnitCount"
+                  placeholder="Select period"
+                  formControlName="timeUnitCount"
+                >
+                  <option
+                    style="font-size: 15px"
+                    *ngFor="let unit of units"
+                    [value]="unit"
+                  >
+                    {{ unit }}
+                  </option>
+                </select>
+              </div>
+ 
+              <div class="col-md-3" [ngClass]="isLifetime ? 'freq-exp' : ' '" style="padding-top: 5px; margin-bottom: 0;">
+                <span
+                  *ngIf="isLifetime"
+                  style="width: 35%; font-size: 13px; font-weight: bold; padding-top: 8px; margin-bottom: 0;"
+                >
+                  Exposures per
+                </span>
+                <select
+                  style="font-size: 15px; width: 41%; margin-bottom: 0;"
+                  class="form-select formStyle"
+                  formControlName="timeUnit"
+                  id="timeUnit"
+                  #timeUnitExposure
+                  (change)="onFrequencyUnitTypeChange(timeUnitExposure.value)"
+                  placeholder="Select number of exposures"
+                >
+                  <option style="font-size: 15px">Hours</option>
+                  <option style="font-size: 15px">Days</option>
+                  <option style="font-size: 15px">Weeks</option>
+                  <option style="font-size: 15px">Months</option>
+                </select>
+              </div>
+            </ng-container>
+          </div>
+
+
+
+
+          <div class="row col-md-12" style="justify-content:center; margin-top: 9px; padding-right: 20px">
+            <div class="col-md-8"></div>
+            <div class="col-md-4 ct-end">
+              <button class="btn-primary btn" [disabled]="campaignForm.invalid ">
+                <div class="col-md-12" style="align-items: end; display: flex;gap: 4px;">
+                  <mat-icon style="padding-top: 2px;font-size: 19px;">visibility</mat-icon>
+                  <span>Preview & Submit</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+
+    </div>
+
+
+    <div *ngIf="populateFlag">
+      <div class="loading-indicator">
+        <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+      </div>
+    </div>
+
+
+
+
+
+
+  </div>
+</div>
+
+
+<div class="loading-indicator" *ngIf="loading">
+  <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+</div>

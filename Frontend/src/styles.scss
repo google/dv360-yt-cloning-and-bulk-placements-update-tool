@@ -1,0 +1,471 @@
+/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Text&display=swap");
+
+@import "@ag-grid-community/styles/ag-grid.min.css";
+@import "@ag-grid-community/styles/ag-theme-alpine.css";
+@import "@ng-select/ng-select/themes/default.theme.css";
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+$scrollbar-thumb-color:  #9AA0A6;
+$scrollbar-track-color: #ffffff00;
+$scrollbar-track-hover-color: #ffffff;
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Google Sans Text", sans-serif;
+  background: #CDDDF7;
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    transform: rotate(90deg);
+    flex-shrink: 0;
+    height: 2px !important;
+    scroll-behavior: smooth;
+  }
+  ::-webkit-scrollbar-track {
+    background: $scrollbar-track-color;
+    border-radius: 30px;
+    transition: 0.3s;
+    height: 2px !important;
+  }
+  ::-webkit-scrollbar-track:hover {
+    background: $scrollbar-track-hover-color;
+    transition: 0.3s;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: $scrollbar-thumb-color;
+    border-radius: 30px;
+  }
+}
+
+.mat-mdc-progress-spinner .mdc-circular-progress__indeterminate-circle-graphic {
+  stroke: #1967d2 !important;
+}
+
+.mat-mdc-slide-toggle.mat-accent {
+  --mdc-switch-selected-focus-state-layer-color: #4285f4 !important;
+  --mdc-switch-selected-handle-color: #4285f4 !important;
+  --mdc-switch-selected-hover-state-layer-color: #4285f4 !important;
+  --mdc-switch-selected-pressed-state-layer-color: #4285f4 !important;
+  --mdc-switch-selected-focus-handle-color: #4285f4 !important;
+  --mdc-switch-selected-hover-handle-color: #4285f4 !important;
+  --mdc-switch-selected-pressed-handle-color: #4285f4 !important;
+  --mdc-switch-selected-focus-track-color: #4285f4 !important;
+  --mdc-switch-selected-hover-track-color: #4285f4 !important;
+  --mdc-switch-selected-pressed-track-color: #4285f4 !important;
+  --mdc-switch-selected-track-color: #4285f4 !important;
+}
+
+button:disabled,
+button[disabled] {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.submit-button {
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  align-self: flex-end;
+  border-radius: 8px;
+  background: #1a73e8;
+  color: #fff;
+}
+.loading-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: all !important;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: block;
+  pointer-events: none;
+}
+.header {
+  background: #1a73e8 !important;
+  color: white !important;
+}
+.lineitemheader {
+  margin-left: -4vh;
+  background: #eaf3f7 !important;
+  color: black !important;
+  border-bottom: 1px solid #dadce0;
+}
+
+.clear-all-text {
+  color: #1a73e8;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  background-color: #fff;
+}
+mat-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: #fff;
+}
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #fff !important;
+}
+.mat-mdc-form-field-focus-overlay {
+  background-color: #fff !important;
+}
+
+.al-ct {
+  align-items: center;
+}
+
+.dp-fx {
+  display: flex;
+}
+
+.sp-bt {
+  @extend .al-ct;
+  justify-content: space-between;
+}
+.mat-mdc-radio-button.mat-accent {
+  --mdc-radio-selected-icon-color: #4285f4 !important;
+  --mdc-radio-selected-hover-icon-color: #4285f4 !important;
+  --mdc-radio-selected-pressed-icon-color: #4285f4 !important;
+  --mat-radio-checked-ripple-color: #4285f4 !important;
+  --mdc-radio-selected-focus-icon-color: #4285f4 !important;
+}
+.mdc-checkbox
+  .mdc-checkbox__native-control:enabled
+  ~ .mdc-checkbox__background
+  .mdc-checkbox__checkmark {
+  color: #fff !important;
+}
+.mdc-checkbox
+  .mdc-checkbox__native-control:enabled:checked
+  ~ .mdc-checkbox__background {
+  border-color: #1a73e8 !important;
+  background-color: #1a73e8 !important;
+}
+.ag-paging-panel {
+  height: 5vh !important;
+}
+.ag-header-container {
+  margin: -7px;
+}
+.ag-header {
+  min-height: 37px !important;
+}
+
+.ag-header-viewport{
+  background: #1A73E8;
+}
+.ag-header.ag-header-allow-overflow .ag-header-row{
+  color: #fff;
+}
+.ag-icon-filter{
+  color: #fff;
+}
+.ag-root-wrapper.ag-layout-normal{
+  border-radius: 10px;
+    border: 1px solid #1A73E8;
+}
+.ct-st {
+  @extend .dp-fx;
+  justify-content: center;
+  @extend .al-ct;
+}
+
+.ct-end {
+  @extend .dp-fx;
+  justify-content: end;
+  @extend .al-ct;
+}
+.ct-start{
+  @extend .dp-fx;
+  justify-content: start;
+  @extend .al-ct;
+}
+.heading {
+  font-size: 13px;
+  font-weight: 500;
+}
+.ui-header {
+  margin: 0;
+  align-items: center;
+  color: #fff;
+  padding: 3px;
+  padding-left: 14px;
+  background-color: #1a73e8;
+}
+.page-header{
+  margin: 0;
+  align-items: center;
+  color: #1A73E8;
+  font-weight: 700;
+  padding: 5px;
+  padding-left: 14px;
+  background-color: #fff;
+}
+
+.back-icon{
+
+  font-size: 16px;
+}
+.label-header{
+  font-size: 16px;
+  display: flex;
+  padding: 0;
+}
+.breadcrumbs {
+  background-color: #E8EAED;
+    border-bottom: 1px solid #cecece;
+    margin: 0;
+    font-size: 12px;
+    color: #1A73E8;
+    font-weight: 700;
+    padding: 0.581em 1.6em;
+}
+.ag-header-cell-sortable .ag-header-cell-label {
+  justify-content: center;
+}
+.main-header {
+  font-size: 22px !important;
+  padding-top: 15px;
+  color: #fff;
+}
+
+iframe {
+  left: -17px !important;
+  width: 218px !important;
+}
+
+
+:host::ng-deep {
+  .nsm7Bb-HzV7m-LgbsSe {
+    width: 236px !important;
+  }
+}
+
+.ng-select .ng-arrow-wrapper .ng-arrow {
+  border-color: #4e8ffa transparent transparent;
+}
+.ng-select.ng-select-opened > .ng-select-container .ng-arrow {
+  border-color: #4e8ffa transparent transparent;
+}
+.required {
+  color: red;
+  font-weight: bold;
+  margin-left: 5px;
+}
+.page-container {
+  width: 97vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0px 9px 30px rgba(0, 0, 0, 0.30));
+  background: #fff;
+  height: 85vh;
+  padding-bottom: 16vh;
+  margin: 17px;
+}
+
+.outer-container {
+  padding-top: 0vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.invalid-feedback{
+  display: block;
+  padding-left: 10px;
+}
+.cdk-overlay-container:empty{
+  position: relative;
+  z-index: 2;
+}
+.modal-backdrop.show{
+  position: relative;
+  z-index: 2;
+}
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text{
+  color: black !important;
+}
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked, .mat-pseudo-checkbox-full.mat-pseudo-checkbox-indeterminate{
+  background-color:#1967d2 !important
+}
+.form-switch .form-check-input:checked{
+  background-color:red ;
+  border-color: red;
+}
+.form-switch .form-check-input{
+  background-color: #0f9d58 ;
+  border-color: #0f9d58;
+}
+.toast-error {
+  border-radius: 0px 10px 10px 0px !important;
+opacity: 0.9 !important;
+background: #EB5757 !important;
+}
+.toast-success{
+  background: #0C9;
+  border-radius: 0px 10px 10px 0px !important;
+  opacity: 0.9 !important;
+}
+
+.inp-box-efct{
+  border-radius: 8px;
+  background: #FFF;
+}
+.form-control:focus{
+  box-shadow: none;
+  border: 1px solid rgb(17, 24, 39);
+}
+.form-select:focus {
+  box-shadow: none;
+  border: 1px solid rgb(17, 24, 39);
+}
+.reset-btn {
+  width: 100%;
+  color: #1a73e8;
+  background: white;
+}
+.accordion-button{
+  background: #EFF6FF !important;
+  line-height: 0px;
+  padding-bottom: 1vh;
+}
+.accordion-button:focus{
+  box-shadow: none;
+}
+.bi-three-dots {
+  font-size: 1.2rem; /* Adjust icon size if needed */
+  padding: 10px;
+}
+.accordion-header {
+  background: #EFF6FF !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.accordion-button {
+  padding-right: 0vh;
+  flex-grow: 1;
+}
+.accordion-item{
+  border: none !important;
+}
+
+.dropdown {
+  margin-left: 10px; /* Add some space between accordion button and dropdown */
+}
+
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled){
+  border-radius: 20px;
+  border: 1px solid #0B57D0;
+  background: #EFF6FF !important;
+  height: auto;
+}
+.btn.disabled, .btn:disabled, fieldset:disabled .btn{
+  pointer-events: unset;
+}
+.tar-exc-header{
+  padding-top: 2vh;
+  padding-bottom: 1vh;
+  width: 100%;
+  margin: 0;
+  background: #EFF6FF;
+  border-bottom: 1px solid #D4D0D0;
+
+}
+.tar-inner-text{
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.mdc-switch.mdc-switch--selected:enabled .mdc-switch__handle::after{
+  background-color: red !important;
+}
+.mdc-switch:enabled:hover:not(:focus):not(:active) .mdc-switch__track::after {
+  background-color: red !important;
+}
+.mdc-switch:enabled:focus:not(:active).mdc-switch__track::after{
+  background-color: red !important;
+}
+.mdc-switch:enabled:focus:not(:active).mdc-switch__track::before{
+  background-color: red !important;
+}
+.mdc-switch:enabled .mdc-switch__track::after{
+  background-color:  red !important;
+  &:hover{
+    background-color:  red !important;
+  }
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+:host::ng-deep{
+  .mat-mdc-dialog-surface{
+  overflow: hidden;
+}
+.mdc-dialog__surface{
+  overflow: hidden;
+}
+
+
+}
+.mat-mdc-dialog-container{
+  overflow: hidden !important;
+}
+.mdc-dialog__surface{
+  overflow: hidden;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  border: 0.5px solid #dddddd;
+}
+
+td {
+  border: 0px solid #dddddd;
+  padding: 8px;
+  font: normal normal normal 14px/17px Roboto;
+  text-align: center;
+}
+
+th {
+  background: #eeeded !important;
+  border: 0px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+  font: bold bold bold 16px/17px Roboto;
+  text-align: center;
+  word-break: normal;
+}
+
+tr:nth-child(even) {
+  background-color: #efeeee;
+}

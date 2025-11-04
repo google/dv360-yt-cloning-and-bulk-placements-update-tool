@@ -1,0 +1,131 @@
+<div class=" row col-md-12 page-header" fxLayout="column">
+  <div style="font-size: 16px;" class="col-md-12 label-header">
+    <span class="p-1">Campaign Dashboard</span>
+  </div>
+</div>
+
+<div class="row col-md-12 breadcrumbs">
+  {{ partnerName }} > {{ advertiserName }} > Campaign Dashboard
+
+</div>
+
+ <div class="row col-md-12" style="justify-content: space-between;padding-top: 3vh;margin: 0;" *ngIf="campaignDetailsFlag">
+      <div class="col-md-3">
+        <input type="text" style="width: 102%;font-size: unset;" class="form-control fas fa-search" placeholder="Search by campaign Id or campaign name"  id="filter-text-box" [(ngModel)]="searchOption" (ngModelChange)="onFilterTextBoxChanged()">
+        </div>
+      <div class="col-md-5 ct-end">
+      <button type="button" title="Click Here To Move to Switch Partner/Advertiser Page"  (click)="redirectToOnboardPage()" style="display: flex; font-size: 14px;font-weight: 600;"  class="btn btn-info unset">
+        Switch Partner/ Advertiser</button>&nbsp;&nbsp;   
+      </div>
+      
+    </div> 
+   
+    <div class="row col-md-12 table-container" *ngIf="campaignDetailsFlag">
+      <ag-grid-angular  (gridReady)="onGridReady($event)" class="ag-theme-alpine" style="width: 100%; height: 65vh;" [rowData]="rowData" [columnDefs]="columnDefs" [pagination]="true"[paginationPageSize]=50>
+      </ag-grid-angular>
+    </div>
+
+    <div class="modal fade" [ngClass]="{'show': showModal}" [ngStyle]="{'display': showModal ? 'block' : 'none'}" tabindex="-1" aria-labelledby="editCampaignModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="modal-title" id="editCampaignModalLabel">Edit Campaign</h3>
+              <button type="button" class="btn-close" aria-label="Close" (click)="closeEditModal()"></button>
+            </div>
+              <div class="modal-body">
+                <form [formGroup]="campaignForm"(ngSubmit)="saveChanges()">
+                    <div class="mb-3">
+                      <label for="displayName" class="form-label">Campaign Name</label>
+                      <input type="text" id="displayName" class="form-control" formControlName="displayName">
+                    </div>
+                    <div class="mb-3">
+                        <label for="entityStatus" class="form-label">Entity Status</label>
+                        <select id="entityStatus" class="form-select" formControlName="entityStatus">
+                            <option value="Active">Active</option>
+                            <option value="Paused">Paused</option>
+                        </select>
+                      </div>
+                    <div class="mb-3">
+                      <label for="campaignGoal" class="form-label">Campaign Goal</label>
+                      <select id="campaignGoal" class="form-select" formControlName="campaignGoal">
+                        <option value="CAMPAIGN_GOAL_TYPE_APP_INSTALLS">Drive app installs or engagements</option>
+                          <option value="CAMPAIGN_GOAL_TYPE_BRAND_AWARENESS">Raise awareness of a brand or product</option>
+                          <option value="CAMPAIGN_GOAL_TYPE_OFFLINE_ACTION">Drive offline or in-store sales</option>
+                          <option value="CAMPAIGN_GOAL_TYPE_ONLINE_ACTION">Drive onine or in-store sales</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="performanceGoal" class="form-label">KPI Goal</label>
+                        <select id="performanceGoal" class="form-select" formControlName="performanceGoal">
+                          <option value="CPM">CPM</option>
+                          <option value="CPC">CPC</option>
+                          <option value="CPA">CPA</option>
+                          <option value="CTR">CTR</option>
+                          <option value="Viewability">Viewability</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                      <label for="startDate" class="form-label">Start Date</label>
+                      <input type="date" id="startDate" class="form-control" formControlName="startDate">
+                    </div>
+                    <div class="mb-3">
+                      <label for="endDate" class="form-label">End Date</label>
+                      <input type="date" id="endDate" class="form-control" formControlName="endDate">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Frequency Cap</label>
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="frequencyCap" formControlName="frequencyCap" (change)="onFrequencyCapToggle()">
+                          <label class="form-check-label" for="frequencyCap">Limit</label>
+                        </div>
+                    </div>
+                    <div *ngIf="isFrequencyCapLimited" class="mb-3">
+                        <label class="form-label">Frequency Cap Details</label>
+                        <div class="input-group mb-2">
+                          <input type="number" class="form-control" placeholder="Exposures" formControlName="maxImpressions">
+                          <span class="input-group-text">per</span>
+                          <input type="number" class="form-control" placeholder="Interval" formControlName="timeUnitCount">
+                          <select class="form-select" formControlName="timeUnit">
+                            <option value="days">Days</option>
+                            <option value="weeks">Weeks</option>
+                            <option value="months">Months</option>
+                            <option value="lifetime">Lifetime</option>
+                          </select>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-6 form-group">
+                        <label for="budget" class="form-label">Budget</label>
+                        <input type="text" id="budget" class="form-control" formControlName="budget">
+                    </div>
+                  </form>
+              </div>
+             <div class="modal-footer">
+              <button type="button" class="btn btn-primary" (click)="saveChanges()">Save changes</button>
+             </div>
+        </div>
+    </div>
+
+  
+
+    </div>
+
+    <div class="modal fade" [ngClass]="{'show': isModalOpen}" [ngStyle]="{'display': isModalOpen ? 'block' : 'none'}" tabindex="-1" aria-labelledby="campaignModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="campaignModalLabel">Campaign Setup</h5>
+            <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+          </div>
+          <div class="modal-body">
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary" disabled (click)="navigateToNewCampaign()">New Campaign</button>
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+      <div class="loading-indicator" *ngIf="!campaignDetailsFlag">
+        <mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+      </div>

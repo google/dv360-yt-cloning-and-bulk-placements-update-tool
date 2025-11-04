@@ -1,0 +1,56 @@
+
+<div class=" row col-md-12"  style="padding-top: 3vh;padding-left: 3vh;width: 101%; height:83vh">
+    <div class="col-md-6" style="max-height: 80vh;">
+        <div class="col-md-12 listbox " style="height: 88%;">
+           
+            <div class="col-md-12 row selected-header" style="margin:0">
+                <div class="col-md-12" style="font-size:15px; font-weight:bold;">Content Label Exclusions</div>
+                <div class="col-md-12">
+                    <ng-container *ngIf="digitalContentBoolean">
+                      (
+                      <mat-icon class="nkw-war" >warning</mat-icon><span style="font-size: 11px;
+                            color: #e37400;">This is not advisable to uncheck</span>
+                      )
+                      </ng-container>
+                      </div>
+                </div>
+               
+            
+            <div class="col-md-12" style="height: 84%;">
+                <div *ngFor="let label of digitalContentLabels">
+                    <mat-checkbox [(ngModel)]="label.checked" (change)="onSelectionChange()">
+                        {{ label.label }}
+                    </mat-checkbox>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+    <div class="col-md-6" style="max-height: 80vh;">
+        <div class="col-md-12 listbox " style="height: 88%;">
+           
+            <div class="col-md-12 row selected-header" style="margin:0 ;">
+                <div class="col-md-12" style="font-size:15px; font-weight:bold;">Sensitive Category Exclusions</div>
+                <div class="col-md-12">
+                    <ng-container *ngIf="sensitiveCategoriesBoolean">
+                      (
+                      <mat-icon class="nkw-war" >warning</mat-icon><span style="font-size: 11px;
+                            color: #e37400;">This is not advisable to uncheck</span>
+                      )
+                      </ng-container>
+                      </div>
+                </div>
+            
+            <div class="col-md-12" style="height: 84%;overflow-x:hidden;">
+                <div *ngFor="let category of sensitiveCategories">
+                    <mat-checkbox [(ngModel)]="category.checked" (change)="onSelectionChange()">
+                        {{ category.label }}
+                    </mat-checkbox>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+</div>

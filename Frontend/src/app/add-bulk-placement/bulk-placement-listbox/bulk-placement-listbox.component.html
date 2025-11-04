@@ -1,0 +1,74 @@
+<div class="col-md-12 row " style="padding-top: 2vh;padding-left: 1vh;width: 102%;">
+
+  <div *ngIf="incListFlag" class="col-md-12">
+    <div class="col-md-12 listbox" [ngStyle]="{'height':incHeight}">
+      <div class="col-md-13 row selected-header">
+        <div class="col-md-4 dp-fx al-ct">
+          <span class="heading" [ngClass]="(totalIncludedCount + (incTextAreaValue ? formatValue(incTextAreaValue).length : 0)) >= maxLimit ? 'text-danger' : ''">
+            Included ({{ totalIncludedCount + (incTextAreaValue ? formatValue(incTextAreaValue).length : 0)}}/{{ maxLimit }})
+          </span>
+        </div>
+
+
+        <div class="col-md-4 ct-end">
+          <a class="clear-all-text" (click)="clearAll(true)">Clear All</a>
+        </div>
+
+      </div>
+
+      <div class="col-md-12" style="height: 89%">
+        <div style="display: flex; align-items: center;">
+          <mat-radio-group aria-label="Select an option" [(ngModel)]="idTypeSelection" (change)="onRadioChange()" style="font-size: 12px;" [disabled]="isTextAreaVisible">
+            <mat-radio-button value="channel" style="margin-right: 8px; transform: scale(0.85); font-size: 12px;">
+              Channels ({{ pendingChannelCount }})
+            </mat-radio-button>
+            <mat-radio-button value="video" style="margin-right: 8px; transform: scale(0.85); font-size: 12px;">
+              Video Ids ({{ pendingVideoCount }})
+            </mat-radio-button>
+            <mat-radio-button value="mixed" style="transform: scale(0.85); font-size: 12px;">
+              Both ({{ pendingMixCount }})
+            </mat-radio-button>
+          </mat-radio-group>
+          <a
+            class="clear-type-text"
+            *ngIf="idTypeSelection === 'channel' || idTypeSelection === 'video'"
+            style="margin-left: 12px; font-size: 12px; cursor: pointer; color: #007bff;"
+            (click)="clearCurrentType()"
+          >Clear</a>
+        </div>
+
+        <textarea appNoTextInput [attr.placeholder]="placeHolderText" [ngStyle]="{'width':width}"
+          [disabled]="isTextAreaVisible" [(ngModel)]="incTextAreaValue" name="messageTextArea" style="height: 26%;"
+          [attr.rows]="maxLines">
+           </textarea>
+        <div class="col-md-12" style="justify-content: end;display:flex;padding-right:5px">
+          <button class="btn btn-primary" style="font-size: 11px;" (click)="addAndValidateItems(formatValue(incTextAreaValue), 'inc')">
+            Add & Validate
+          </button>
+        </div>
+        <div class="col-md-12" style=" overflow-x: hidden;" [ngStyle]="{'height':matChipAreaHeight}">
+          <mat-chip-row *ngFor="let item of inclusionList" style="margin: 6px 5px" (removed)="removeInc(item)">
+            <div class="col-md-12 row sp-bt">
+              <div class="col-md-10 al-ct dp-fx" style="font-size: 11px;">
+                {{ item }} &nbsp; <mat-icon style="font-size: 16px;" matChipRemove
+                  title="Click Here to Remove">cancel</mat-icon>
+              </div>
+            </div>
+          </mat-chip-row>
+          <div
+            *ngIf="showMixExtractedMsg && idTypeSelection === 'mixed'"
+            style="display: flex; align-items: center; justify-content: center; min-height: 60px;"
+          >
+            <span
+              style="color: #007bff; font-size: 14px; text-align: left; margin: 0 12px;">
+              No IDs are shown here;<br>Valid Channel IDs and Video IDs from your mixed list have been added to their respective lists, and you can see their counts next to each option.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="loading-indicator" *ngIf="loader">
+  <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+</div>

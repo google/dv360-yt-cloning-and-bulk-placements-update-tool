@@ -1,0 +1,609 @@
+<div class="row col-md-12 page-header">
+  <div style="font-size: 16px" class="col-md-12 label-header">
+    <span class="p-1">Insertion Order Setup</span>
+  </div>
+</div>
+
+<div class="row col-md-12 breadcrumbs">
+  {{ partnerName }} > {{ advertiserName }} > {{ newCampaignName }}
+</div>
+
+<div
+  *ngIf="!ioListFlag"
+  class="row col-md-12"
+  style="justify-content: end; padding-top: 1vh; padding-bottom: 1vh; margin: 0"
+>
+  <div class="col-md-4">
+    <ng-select
+      [items]="filteredInsertionOrders$ | async"
+      [clearable]="false"
+      [(ngModel)]="insertionOrder"
+      (change)="onIoChange($event)"
+      [bindLabel]="'customLabel'"
+      [virtualScroll]="true"
+      placeholder="Please Select IO"
+    >
+    <ng-template ng-label-tmp let-item="item">
+        ({{item.insertionOrderId}}) {{item.displayName}}
+    </ng-template>
+    <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">
+        <div style="font-size: 14px;">({{item.insertionOrderId}}) {{item.displayName}}</div>
+    </ng-template>
+    </ng-select>
+  </div>
+
+  <div class="col-md-1">
+    <button
+      type="button"
+      title="Select IO"
+      (click)="onNextClick()"
+      style="display: flex; font-size: 14px"
+      class="btn btn-primary unset"
+    >
+      Clone IO
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showForm" class="row col-md-12 form-nav">
+  <div>
+    <div class="col-md-12 ct-st">
+      <form [formGroup]="insertionOrderForm" style="width: 100%">
+        <div class="row col-md-12">
+          <div class="grid-container-one col-md-6">
+            <label for="displayName" style="font-size: 13px; font-weight: bold"
+              >IO Name</label
+            >
+            <span style="color: red">*</span>
+            <input
+              type="text"
+              style="font-size: 15px"
+              class="form-control formStyle"
+              id="displayName"
+              placeholder="Enter IO Name"
+              formControlName="displayName"
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="insertionOrderForm.get('displayName').hasError('required')"
+            >
+              IO Name is required
+            </div>
+          </div>
+          <div class="form-group col-md-2">
+            <label for="entityStatus" style="font-size: 13px; font-weight: bold"
+              >Status</label
+            >
+            <span style="color: red">*</span>
+            <select
+              style="font-size: 15px"
+              class="form-select formStyle"
+              id="entityStatus"
+              placeholder="Select status"
+              formControlName="entityStatus"
+            >
+              <option style="font-size: 15px" value="Draft">Draft</option>
+              <option style="font-size: 15px" [disabled]="true" value="Active">
+                Active
+              </option>
+              <option style="font-size: 15px" [disabled]="true" value="Paused">
+                Paused
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          class="row col-md-12"
+          formGroupName="pacing"
+          style="padding-top: 3vh"
+        >
+          <div class="form-group col-md-3">
+            <label for="pacingPeriod" style="font-size: 13px; font-weight: bold"
+              >Pacing Period</label
+            >
+            <span style="color: red">*</span>
+            <select
+              style="font-size: 15px"
+              class="form-select formStyle"
+              id="pacingPeriod"
+              placeholder="Select Pacing Period"
+              formControlName="pacingPeriod"
+            >
+              <option style="font-size: 15px" value="Flight">Flight</option>
+              <option style="font-size: 15px" value="Daily">Daily</option>
+            </select>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="pacingType" style="font-size: 13px; font-weight: bold"
+              >Pacing Type</label
+            >
+            <span style="color: red">*</span>
+            <select
+              style="font-size: 15px"
+              formControlName="pacingType"
+              placeholder="Select Pacing Type"
+              class="form-select formStyle"
+            >
+              <option
+                style="font-size: 15px"
+                *ngFor="let type of pacingTypeOptions"
+                [value]="type"
+              >
+                {{ type }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group col-md-2">
+            <label
+              for="dailyMaxMicros"
+              style="font-size: 13px; font-weight: bold"
+              >Daily Spend</label
+            >
+            <span *ngIf="isDailySpendDefault" style="color: red">*</span>
+            <input
+              id="dailyMaxMicros"
+              style="font-size: 15px"
+              class="form-control formStyle1"
+              type="number"
+              formControlName="dailyMaxMicros"
+              (keydown)="restrictPositiveIntegerInput($event)"
+              (paste)="handlePaste($event, 'pacing.dailyMaxMicros')"
+            />
+          </div>
+        </div>
+        <br />
+        <div class="row col-md-12">
+          <span style="font-size: 15px" class="page-header"
+            >Budget Segment</span
+          >
+        </div>
+
+        <ng-container formGroupName="budget">
+          <ng-container formArrayName="budgetSegments">
+            <div
+              class="row col-md-12" style="padding-top: 2vh;"
+              *ngFor="let segment of budgetSegmentsControls; let i = index"
+              [formGroupName]="i"
+            >
+              <div class="form-group col-md-2">
+                <label
+                  for="displayName"
+                  style="font-size: 13px; font-weight: bold"
+                  >Start Date</label
+                >
+                <span style="color: red">*</span>
+                <input
+                  type="date"
+                  class="form-control formStyle"
+                  formControlName="startDate"
+                  placeholder="Start Date"
+                  id="birthday"
+                  name="birthday"
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('startDate').hasError('required')"
+                >
+                  Start date is required
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('startDate')?.hasError('startDateInvalid')"
+                >
+                  Start date is before today
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('startDate')?.hasError('startAfterEnd')"
+                >
+                  Start date is after end date
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    segment.get('startDate')?.hasError('startSegmentOverlap')
+                  "
+                >
+                  Segment is overlapping
+                </div>
+              </div>
+              <div class="form-group col-md-2">
+                <label
+                  for="entityStatus"
+                  style="font-size: 13px; font-weight: bold"
+                  >End Date</label
+                >
+                <span style="color: red">*</span>
+                <input
+                  type="date"
+                  class="form-control formStyle"
+                  formControlName="endDate"
+                  placeholder="Start Date"
+                  id="birthday"
+                  name="birthday"
+                />
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('endDate').hasError('required')"
+                >
+                  End date is required
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('endDate')?.hasError('endBeforeStart')"
+                >
+                  End date is before start date
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="segment.get('endDate')?.hasError('endSegmentOverlap')"
+                >
+                  Segment is overlapping
+                </div>
+              </div>
+              <div class="form-group col-md-2">
+                <label for="description" style="font-size: 13px; font-weight: bold"
+                  >Description</label
+                >
+                <input
+                  type="text"
+                  style="font-size: 15px"
+                  class="form-control formStyle"
+                  id="description"
+                  placeholder="Enter description"
+                  formControlName="description"
+                />
+              </div>
+
+              <div class="form-group col-md-4">
+                <label
+                  for="entityStatus"
+                  style="font-size: 13px; font-weight: bold"
+                  >Budget Amount ({{currencyCode |currencySymbol}})</label
+                >
+                <span style="color: red">*</span>
+                <div class="row col-md-12 al-ct">
+                  <div class="col-md-7">
+                    <input
+                      class="form-control formStyle"
+                      style="font-size: 15px; width: 91%"
+                      type="number"
+                      id="budgetAmount"
+                      formControlName="budget_amount_micros"
+                      (keydown)="restrictPositiveIntegerInput($event)"
+                      (paste)="
+                        handlePaste(
+                          $event,
+                          'budget.budgetSegments.budget_amount_micros'
+                        )
+                      "
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <mat-icon
+                      *ngIf="budgetSegmentsControls.length > 1"
+                      (click)="removeBudgetSegment(i)"
+                      min="1"
+                      matToolTip="Click Here To Delete This Budget Segment"
+                      style="color: #7c7b7b; padding-left: 4px; cursor: pointer"
+                      >delete</mat-icon
+                    >
+                  </div>
+                </div>
+                <div
+                  class="invalid-feedback"
+                  *ngIf="
+                    segment.get('budget_amount_micros')?.hasError('required')
+                  "
+                >
+                  Budget is required
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+
+        <div
+          class="row col-12 al-ct"
+          style="margin-top: 2vh; margin-bottom: 2vh"
+        >
+          <div class="col-md-12" style="display: flex; align-items: center">
+            <mat-icon
+              style="color: rgb(1, 102, 164); cursor: pointer;"
+              (click)="addBudgetSegment()"
+              >add_circle_outline</mat-icon
+            >&nbsp;
+            <span  (click)="addBudgetSegment()" style="font-size: 13px; color: rgb(1, 102, 164);cursor: pointer;"
+              >Add Budget Segment</span
+            >
+          </div>
+        </div>
+        <div class="row col-md-12">
+          <div class="form-group col-md-6" style="max-width: 50%;">
+            <label for="optimizationObjective" style="font-size: 13px; font-weight: bold">
+              IO Objective
+            </label>
+            <span style="color: red">*</span>
+            <select
+              style="font-size: 15px; width: 100%;"
+              class="form-select formStyle"
+              id="optimizationObjective"
+              formControlName="optimizationObjective"
+              required
+            >
+              <option
+                *ngFor="let obj of ioObjectiveOptions"
+                [value]="obj.value"
+                style="font-size: 15px"
+              >
+                {{ obj.display }}
+              </option>
+            </select>
+            <div
+              class="invalid-feedback"
+              *ngIf="insertionOrderForm.get('optimizationObjective')?.hasError('required')"
+            >
+              IO Objective is required
+            </div>
+          </div>
+        </div>
+        <br />
+        <div class="row col-md-12" formGroupName="kpi">
+          <div class="form-group col-md-6">
+            <label for="kpiType" style="font-size: 13px; font-weight: bold"
+              >KPI Type</label
+            >
+            <span style="color: red">*</span>
+            <select
+              style="font-size: 15px"
+              class="form-select formStyle"
+              formControlName="kpiType"
+              (change)="onKpiTypeChange($event)"
+            >
+              <option style="font-size: 15px" value="KPI_TYPE_CPM">
+                Cost per thousand impressions (CPM)
+              </option>
+              <option style="font-size: 15px" value="KPI_TYPE_CPC">
+                Cost per click (CPC)
+              </option>
+              <option style="font-size: 15px" value="KPI_TYPE_VCPM">
+                Cost per thousand viewable impressions(VCPM)
+              </option>
+              <option style="font-size: 15px" value="KPI_TYPE_CTR">
+                Impression click-through rate (CTR)
+              </option>
+              <option style="font-size: 15px" value="KPI_TYPE_VIEWABILITY">
+                Viewability %
+              </option>
+              <option
+                style="font-size: 15px"
+                value="KPI_TYPE_CPA"
+                [disabled]="true"
+              >
+                Cost per action (CPA)
+              </option>
+              <option
+                style="font-size: 15px"
+                value="KPI_TYPE_CPIAVC"
+                [disabled]="true"
+              >
+                Cost per impression audible and visible at completion(CPIAVC)
+              </option>
+              <option
+                style="font-size: 15px"
+                value="KPI_TYPE_CLICK_CVR"
+                [disabled]="true"
+              >
+                Click conversion rate (CVR)
+              </option>
+              <option
+                style="font-size: 15px"
+                value="KPI_TYPE_IMPRESSION_CVR"
+                [disabled]="true"
+              >
+                Impression conversion rate (CVR)
+              </option>
+              <option
+                style="font-size: 15px"
+                value="KPI_TYPE_VIDEO_COMPLETION_RATE"
+                [disabled]="true"
+              >
+                Completion rate (Video)
+              </option>
+            </select>
+          </div>
+          <div class="form-group col-md-2">
+            <div class="input-group mb-3" *ngIf="showKpiAmountMicros">
+              <label
+                for="kpiAmountMicros"
+                style="font-size: 13px; font-weight: bold"
+                >KPI Value ({{currencyCode |currencySymbol}})</label
+              >
+              <div class="col-10">
+                <input
+                  style="font-size: 15px"
+                  type="number"
+                  min="0"
+                  class="form-control formStyle"
+                  id="kpiAmountMicros"
+                  formControlName="kpiAmountMicros"
+                  (keydown)="restrictPositiveIntegerInputKpi($event)"
+                  (paste)="handlePaste($event, 'kpi.kpiAmountMicros')"
+                />
+              </div>
+            </div>
+
+            <div class="input-group mb-3" *ngIf="!showKpiAmountMicros">
+              <label
+                for="kpiPercentageMicros"
+                style="font-size: 13px; font-weight: bold"
+                >KPI Value (%)</label
+              >
+              <div class="col-10">
+                <input
+                  style="font-size: 15px"
+                  type="number"
+                  min="0"
+                  class="form-control formStyle"
+                  id="kpiPercentageMicros"
+                  formControlName="kpiPercentageMicros"
+                  (keydown)="restrictPositiveIntegerInputKpi($event)"
+                  (paste)="handlePaste($event, 'kpi.kpiPercentageMicros')"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row col-md-12" formGroupName="budget">
+          <mat-checkbox
+            [checked]="automationTypeChecked"
+            (change)="onAutomationTypeChange($event)"
+            >Automatically optimize your budget allocation at Line item
+            level</mat-checkbox
+          >
+        </div>
+
+        <div class="grid-container-one">
+          <div class="grid-item" style="width: 188px; padding-top: 20px; display: flex; align-items: center;">
+            <span class="toggle-name" style="font-size: 15px; font-weight: bold; margin-right: 10px;">
+              Frequency Cap
+            </span>
+            <mat-slide-toggle
+              [checked]="frequencyCapFlag"
+              (change)="onFrequencyCapToggle($event)"
+            >
+            </mat-slide-toggle>
+          </div>
+        </div>
+        
+
+        <br />
+        <div class="row col-md-12" style="gap: 0vh; padding-left: 11px">
+          <ng-container *ngIf="frequencyCapFlag">
+            <div
+              class="col-md-2"
+              style="
+                padding-left: 0vh;
+                padding-right: 0vh;
+                width: 10%;
+                font-size: 13px;
+                font-weight: bold;
+                padding-top: 10px;
+                margin-bottom: 0;
+              "
+            >
+              Limit Frequency to
+            </div>
+            <div class="col-md-2" style="padding-left: 0vh; padding-top: 5px; margin-bottom: 0;">
+              <input
+                style="font-size: 15px"
+                type="number"
+                min="0"
+                class="form-control formStyle"
+                id="maxImpressions"
+                formControlName="maxImpressions"
+                placeholder="Enter value"
+                (keydown)="restrictPositiveIntegerInput($event)"
+                (paste)="handlePaste($event, 'maxImpressions')"
+              />
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  insertionOrderForm
+                    .get('maxImpressions')
+                    ?.hasError('required') &&
+                  (insertionOrderForm.get('maxImpressions')?.touched ||
+                    insertionOrderForm.get('maxImpressions?.dirty'))
+                "
+              >
+                Required!
+              </div>
+            </div>
+            <div
+              *ngIf="!isLifetime"
+              class="col-md-3"
+              style="display: flex; padding-left: 0vh; padding-bottom: 4vh; padding-top: 5px; margin-bottom: 0;"
+              >
+                <span style="width: 35%; font-size: 13px; font-weight: bold; padding-top: 8px; margin-bottom: 0;">
+                  Exposures per
+                </span>
+
+              <select
+              style="font-size: 15px; width: 67%; margin-bottom: 0;"
+              class="form-select formStyle"
+                id="timeUnitCount"
+                placeholder="Select period"
+                formControlName="timeUnitCount"
+              >
+                <option
+                  style="font-size: 15px"
+                  *ngFor="let unit of units"
+                  [value]="unit"
+                >
+                  {{ unit }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-3" [ngClass]="isLifetime ? 'freq-exp' : ' '" style="padding-top: 5px; margin-bottom: 0;">
+              <span
+                *ngIf="isLifetime"
+                style="width: 35%; font-size: 13px; font-weight: bold; padding-top: 8px; margin-bottom: 0;"
+                >
+                  Exposures per
+                </span>
+                <select
+                style="font-size: 15px; width: 41%; margin-bottom: 0;"
+                class="form-select formStyle"
+                formControlName="timeUnit"
+                id="timeUnit"
+                #timeUnitExposure
+                (change)="onFrequencyUnitTypeChange(timeUnitExposure.value)"
+                placeholder="Select number of exposures"
+              >
+                <option style="font-size: 15px">Hours</option>
+                <option style="font-size: 15px">Days</option>
+                <option style="font-size: 15px">Weeks</option>
+                <option style="font-size: 15px">Months</option>
+              </select>
+            </div>
+          </ng-container>
+        </div>
+
+        <div
+          class="row col-md-12"
+          style="justify-content: end; margin-top: 12px"
+        >
+          <div class="col-md-9"></div>
+          <div class="col-md-3 ct-end">
+            <button
+              class="btn-primary btn"
+              (click)="onSubmit()"
+              [disabled]="insertionOrderForm.invalid"
+            >
+              <div
+                class="col-md-12"
+                style="align-items: end; display: flex; gap: 4px"
+              >
+                <mat-icon style="padding-top: 2px; font-size: 19px"
+                  >visibility</mat-icon
+                >
+                <span>Preview & Submit</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="loading-indicator" *ngIf="populateFlag">
+  <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+</div>
+<div *ngIf="ioListFlag" class="loading-indicator backdrop">
+  <mat-spinner diameter="50" mode="indeterminate"></mat-spinner>
+</div>

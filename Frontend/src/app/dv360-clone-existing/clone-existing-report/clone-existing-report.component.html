@@ -1,0 +1,140 @@
+<div class="col-md-12 row al-ct modal-header">
+    <div class="col-md-8">
+        <span style="
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 700;
+    ">Campaign Preview</span>
+    </div>
+    <div class="col-md-4 ct-end" style="gap: 1vh;">
+        <div class="col-md-4">
+            <button class="btn-primary btn reset-btn" (click)="cancel()"> Cancel</button>
+        </div>
+        <div class="col-md-4">
+            <button class="btn-primary btn" style="width: 100%;" (click)="submit()"> Submit</button>
+        </div>
+    </div>
+</div>
+
+<div class="row col-md-12 pad" style="padding-top: 3vh;">
+    <div class="col-md-3 keyLabel">
+        Camapaign Name:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        {{displayData?.displayName}}
+    </div>
+
+</div>
+<div class="row col-md-12 pad" style="padding-top: 3vh;">
+    <div class="col-md-3 keyLabel">
+        Status:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        {{displayData?.entityStatus}}
+    </div>
+
+</div>
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        Start Date:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-2">
+        {{displayData?.campaignFlight.plannedDates.startDate.day}}/
+        {{displayData?.campaignFlight.plannedDates.startDate.month}}/
+        {{displayData?.campaignFlight.plannedDates.startDate.year}}
+    </div>
+    <div class="col-md-2 keyLabel">
+        End Date:
+    </div>
+    <div class="col-md-3">
+        <ng-container *ngIf="displayData?.campaignFlight.plannedDates.hasOwnProperty('endDate') else noDate">
+            {{displayData?.campaignFlight.plannedDates.endDate.day}}/
+            {{displayData?.campaignFlight.plannedDates.endDate.month}}/
+            {{displayData?.campaignFlight.plannedDates.endDate.year}}
+        </ng-container>
+        <ng-template #noDate>
+            N.A
+        </ng-template>
+    </div>
+
+</div>
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        Planned Spend({{currencyCode |currencySymbol}}):
+    </div>
+    <div class="col-md-8">
+        {{displayData?.campaignFlight.plannedSpendAmountMicros}}
+    </div>
+
+</div>
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        Campaign Goals:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-8">
+        Raise awareness of a brand or product
+    </div>
+
+</div>
+<div class="row col-md-12 pad">
+    <div class="col-md-3 keyLabel">
+        KPI Goals:
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-2">
+        {{displayData?.campaignGoal.performanceGoal.performanceGoalType}}
+    </div>
+    <div class="col-md-2 keyLabel">
+        KPI Value
+        <ng-container
+            *ngIf="displayData?.campaignGoal.performanceGoal.performanceGoalType == 'CPM' || displayData?.campaignGoal.performanceGoal.performanceGoalType == 'CPC' else percent">
+            ({{currencyCode |currencySymbol}}):</ng-container>
+        <ng-template #percent>(%)</ng-template>
+        <span style="color: red">*</span>
+    </div>
+    <div class="col-md-3">
+        <ng-container
+            *ngIf="displayData?.campaignGoal.performanceGoal.performanceGoalType == 'CPM' || displayData?.campaignGoal.performanceGoal.performanceGoalType == 'CPC' else percentVal">
+            {{displayData?.campaignGoal.performanceGoal.performanceGoalAmountMicros}}</ng-container>
+        <ng-template #percentVal>
+            {{displayData?.campaignGoal.performanceGoal.performanceGoalPercentageMicros}}</ng-template>
+
+    </div>
+
+</div>
+
+<ng-container>
+
+    <div class="row col-md-12 pad" style="padding-top: 3vh;">
+        <div class="col-md-3 keyLabel toggle-name">
+            Frequency Cap
+        </div>
+        <div class="col-md-8">
+            {{displayData?.frequencyCap.maxImpressions ? 'Enabled':'Disabled'}}
+        </div>
+
+
+    </div>
+    <div class="row col-md-12 pad" *ngIf="displayData?.frequencyCap.maxImpressions">
+        <div class="col-md-3 keyLabel">
+            Limit Frequency To:
+        </div>
+        <div class="col-md-2">
+            {{displayData?.frequencyCap.maxImpressions}}
+        </div>
+        <div class="col-md-2 keyLabel">
+            Exposures Per:
+        </div>
+        <div class="col-md-3">
+            {{displayData?.frequencyCap.timeUnitCount}}&nbsp;&nbsp;
+            {{displayData?.frequencyCap.timeUnit}}
+        </div>
+
+    </div>
+
+
+</ng-container>

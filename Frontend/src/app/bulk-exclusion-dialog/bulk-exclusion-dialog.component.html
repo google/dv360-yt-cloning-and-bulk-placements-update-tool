@@ -1,0 +1,46 @@
+<div class="header accent p-16 p-sm-24" fxLayout="column" fxLayoutAlign="center center">
+    <div mat-dialog-actions align="end">
+        <button mat-button style="font-size: medium;" (click)="onNoClick()">X</button>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="center center">
+        <div class="logo">
+            <h2 style="text-align: center; font-size: x-large; margin-top: -10px">
+                Bulk Targeting Selection ( {{ targetOptionSelected }} )
+            </h2>
+        </div>
+    </div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <br>
+        <textarea style="float: center; margin: 0 auto; font-size: large" #searchInput (keyup)="onKeyUp($event)"
+            style="width: 400px; height: 300px; font-size: large;" (ngModelChange)="onChangeInputLocations()"
+            [(ngModel)]="textareaValue" name="textarea" placeholder="Enter the valid category path"></textarea>
+
+        <br>
+        <span *ngIf="isduplicatePresent" [style.color]="'red'"> Duplicate values: {{duplaicateValues}}
+        </span>
+        <br>
+        <br>
+        <button mat-raised-button color="accent" [disabled]="isduplicatePresent || textareaValue == ''"
+            (click)="onClickValidate()">Validate</button>
+
+        <span *ngIf="invalidInputs && invalidInputs.length > 0 && isValidateSelected">
+            <br>
+            <br>
+            Invalid Category Path -
+            <button style="padding-top: 10px" (click)="downloadInvalidInputs()" class="download-button">
+                <mat-icon class="fa-regular fa-download"
+                    matTooltip="Download the invalid category path list">save_alt</mat-icon>
+            </button>
+        </span>
+        <span *ngIf="invalidInputs && invalidInputs.length == 0 && isValidateSelected">
+            <br>
+            <br>
+            All the Category Path entered are Valid
+        </span>
+        <br>
+        <br>
+        <button mat-raised-button color="accent"
+            [disabled]="((isduplicatePresent || !((textareaValue.length > 0 && isValidateSelected) || (textareaValue.length == 0 && !isValidateSelected))) || (invalidInputs.length > 0 && textareaValue.length > 0 && invalidInputs.length == textareaValue.split('\n').length))"
+            (click)="getList()">Update</button>

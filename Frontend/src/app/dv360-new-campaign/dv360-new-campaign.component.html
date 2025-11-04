@@ -1,0 +1,135 @@
+<div class="header accent p-16 p-sm-24" fxLayout="column">
+    <div fxLayout="row" fxLayoutAlign="center center">
+        <div>
+            <h2 style="text-align: center; padding-top: 20px;  font-size: x-large">
+                DV360 - Campaign Setup
+            </h2>
+        </div>
+    </div>
+    <div>
+        <h3 style="font-size: large;text-align: left;font-weight: bold;">{{partnerName}} >> {{advertiserName}} >> Campaign Setup</h3>
+    </div>
+</div>
+<div class="container mt-5 ">
+
+    <h2 class>Create New Campaign</h2>
+    <div class="row justify-content-center">
+            <form (ngSubmit)="onSubmit()" [formGroup]="campaignForm">
+      
+                 <!-- Campaign Name -->
+                 <div class="mb-3 col-6 form-group">
+                    <label for="displayName" class="form-label">Campaign Name</label>
+                    <input type="text" id="displayName" class="form-control" formControlName="displayName">
+                    <div *ngIf="campaignForm.get('displayName')?.invalid && (campaignForm.get('displayName')?.dirty || campaignForm.get('displayName')?.touched)">
+                      <div class="alert alert-danger">
+                        Please enter Campaign Name!
+                      </div>
+                    </div>
+                  </div>
+    
+                <!-- Status -->
+                <div class="mb-3 col-6 form-group">
+                    <label for="entityStatus" class="form-label">Status</label>
+                    <select id="entityStatus" class="form-select" formControlName="entityStatus">
+                      <option value="active">Active</option>
+                      <option value="paused">Paused</option>
+                    </select>
+                    <div *ngIf="campaignForm.get('entityStatus')?.invalid && (campaignForm.get('entityStatus')?.dirty || campaignForm.get('entityStatus')?.touched)">
+                      <div class="alert alert-danger">
+                        Please select a valid status
+                      </div>
+                    </div>
+                  </div>
+    
+                   <!-- Campaign Goal -->
+                <div class="mb-3 col-6 form-group">
+                    <label for="campaignGoal" class="form-label">Campaign Goal</label>
+                    <select id="campaignGoal" class="form-select" formControlName="campaignGoal">
+                      <option value="awareness">Awareness</option>
+                      <option value="engagement">Engagement</option>
+                      <option value="conversion">Conversion</option>
+                    </select>
+                    <div *ngIf="campaignForm.get('campaignGoal')?.invalid && (campaignForm.get('campaignGoal')?.dirty || campaignForm.get('campaignGoal')?.touched)">
+                      <div class="alert alert-danger">
+                        Please select a campaign goal!
+                      </div>
+                    </div>
+                  </div>
+    
+                  <!-- KPI Goal -->
+                <div class="mb-3 col-6 form-group">
+                    <label for="performanceGoal" class="form-label">KPI Goal</label>
+                    <select id="performanceGoal" class="form-select" formControlName="performanceGoal">
+                      <option value="CPM">CPM</option>
+                      <option value="CPC">CPC</option>
+                      <option value="CPA">CPA</option>
+                      <option value="CTR">CTR</option>
+                      <option value="Viewability">Viewability</option>
+                    </select>
+                    <div *ngIf="campaignForm.get('performanceGoal')?.invalid && (campaignForm.get('performanceGoal')?.dirty || campaignForm.get('performanceGoal')?.touched)">
+                      <div class="alert alert-danger">
+                        Please select a valid KPI Goal
+                      </div>
+                    </div>
+                  </div>
+    
+                   <!-- Start Date -->
+                <div class="mb-3 col-6 form-group">
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" id="startDate" class="form-control" formControlName="startDate">
+                    <div *ngIf="campaignForm.get('startDate')?.invalid && (campaignForm.get('startDate')?.dirty || campaignForm.get('startDate')?.touched)">
+                      <div class="alert alert-danger">
+                        Please select start date
+                      </div>
+                    </div>
+                  </div>
+    
+                   <!-- End Date -->
+                <div class="mb-3 col-6 form-group">
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" id="endDate" class="form-control" formControlName="endDate">
+                  </div>
+    
+                   <!-- Frequency Cap -->
+                <div class="mb-3 form-group">
+                    <label class="form-label">Frequency Cap</label>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="frequencyCap" formControlName="frequencyCap" (change)="onFrequencyCapToggle()">
+                      <label class="form-check-label" for="frequencyCap">Limit</label>
+                    </div>
+                  </div>
+              
+                  <!-- Conditional Frequency Cap Fields -->
+                  <div *ngIf="isFrequencyCapLimited" class="mb-3">
+                    <label class="form-label">Frequency Cap Details</label>
+                    <div class="input-group mb-2">
+                      <input type="number" class="form-control" placeholder="Exposures" formControlName="maxImpressions">
+                      <span class="input-group-text">per</span>
+                      <input type="number" class="form-control" placeholder="Interval" formControlName="timeUnitCount">
+                      <select class="form-select" formControlName="timeUnit">
+                        <option value="days">Days</option>
+                        <option value="weeks">Weeks</option>
+                        <option value="months">Months</option>
+                        <option value="lifetime">Lifetime</option>
+                      </select>
+                    </div>
+                  </div>
+                
+                <!-- Budget -->
+                <div class="mb-3 col-6 form-group">
+                  <label for="budget" class="form-label">Budget</label>
+                  <input type="text" id="budget" class="form-control" formControlName="budget">
+                  <div *ngIf="campaignForm.get('budget')?.invalid && (campaignForm.get('budget')?.dirty || campaignForm.get('budget')?.touched)">
+                    <div class="alert alert-danger">
+                      Please enter a budget!
+                    </div>
+                  </div>
+                </div>
+          
+            
+                <button type="submit" class="btn btn-primary" [disabled]="!campaignForm.valid">Submit</button>
+              </form>
+        </div>
+    
+  </div>
+  

@@ -1,0 +1,32 @@
+
+
+<div class="page-container">
+  <div class="outer-container row col-md-12">
+     <div class="logo">Please select the application</div>
+ 
+     <div class="row col-md-12 ct-st" style="padding-top: 13px;">
+
+      <div class="col-md-2 listbox" style="margin: 20px; " >
+          <div class="col-md-12 ct-st"style="padding: 7vh;padding-top: 0vh;">
+              <img class="splash-logo" [src]="dv360" alt="logo" >
+              </div>
+              <div class="ct-st" [ngClass]="loggedIn ? 'col-md-12' :'col-md-5'" >
+                <ng-template #login>
+               
+                  <div id="google-signin-button-2" 
+                  type='standard' 
+                  size='medium' 
+                  style="padding-left:22vh;"></div>
+                  
+                </ng-template>
+                <ng-container *ngIf="loggedIn else login">
+                  <button class="btn btn-primary get-there" (click)="checkDv360Login()" >Get There </button>
+                </ng-container>
+      </div>
+     </div>
+  </div>
+</div>
+</div>
+<div class="loading-indicator" *ngIf="loader">
+<mat-spinner [diameter]="50" color="custom-spinner-color"></mat-spinner>
+</div>
