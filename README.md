@@ -1,27 +1,32 @@
-## Telemetry Solution
+# DV360 YouTube Cloning & Bulk Placements Updation Tool
 
-The DV360 Telemetry Solution automates the recording and transmission of post-launch data from client environments to a Google dashboard, providing insights into performance, business metrics, and feature usage.
+A comprehensive solution for managing Google Display & Video 360 (DV360) campaigns with advanced features including bulk placement uploads, SDF cloning, and real-time telemetry tracking.
 
-See [Telemetry Solution Details](DV360-Telemetry/README.md) for full architecture, setup, and deployment instructions.
+## Key Features
 
-Important: this repository uses several third-party libraries (including one commercial dependency). See [THIRD_PARTY.md](THIRD_PARTY.md) for licensing and installation notes.
+- **Bulk Placement Upload**: Upload 10,000+ YouTube placements (up to 20K) across multiple line items in a single IO with automated validation
+- **SDF Campaign Cloning**: Replicate existing campaigns with their Insertion Orders, Line Items, Ad Groups, and Ads with full customization capabilities
+- **Email Notifications**: Real-time alerts for job successes, failures, and quota issues via SendGrid integration (For bulk placement upload only).
+- **Telemetry Solution**: Post-launch analytics and performance tracking with Google Cloud.
+- **Multi-Component Architecture**: App Engine backend, Angular frontend, Cloud Run microservice, and BigQuery integration
 
-## SDF cloning
+## Tech Stack
 
-The SDF cloning feature lets users replicate (clone) an existing campaign and its associated objects — Insertion Orders (IOs), Line Items, Ad Groups, Ads, and targeting settings — and adapt them for a new deployment. The cloned data is treated as a fresh campaign creation request so users can modify fields, change names, or create new IOs/Line Items/Ad Groups/Ads before generation.
+- **Frontend**: Angular with TypeScript and SCSS
+- **Backend**: Python Flask on Google App Engine
+- **Microservice**: Python on Google Cloud Run
+- **Storage**: Google Cloud Storage, Firestore, BigQuery
+- **APIs**: DV360 API, SDF Upload API, Google Cloud Tasks
 
-- Cloned campaigns are treated as brand-new campaign creation requests; default IDs are not reused.
-- Campaign names must be unique within the advertiser account. The tool will warn on duplicates and require a new name.
-- When creating a new IO using existing settings, the IO name will be reset (user-editable) and the IO status will default to "draft".
-- Any field the user edits in the UI should be validated on submit; invalid values are rejected with helpful error messages.
+## Table of Contents
 
-- The tool validates required fields, numeric ranges, and targeting formats before generating the SDF files.
-- Output: one or more CSV files matching DV360 SDF format, packaged into a zip file for download.
-- The user extracts the zip and uploads the CSVs to DV360 via its SDF upload tool. 
+- [SDF Bulk Placement Upload via Microservices](#sdf-bulk-placement-upload-via-microservices)
+- [Deployment](#deployment)
+- [SDF Cloning](#sdf-cloning)
+- [Telemetry Solution](#telemetry-solution)
 
-
-# SDF Bulk Upload Microservice
-This automated solution enables bulk uploads of more than 10,000 placements(up to 19500) for YouTube Ad Groups across multiple Line Items within a single IO. It utilizes SDFs and the SDF upload API, powered by a scalable microservice architecture with App Engine and Cloud Run, to manage these operations. The service streamlines Placements(YouTube Channel and Video) targeting data for validation, processing, and GCP integration, notifying the user via email in case of failure.
+# SDF Bulk Placement Upload via Microservices
+This automated solution enables bulk uploads of more than 10,000 placements(up to 19,500) for YouTube Ad Groups across multiple Line Items within a single IO. It utilizes SDFs and the SDF upload API, powered by a scalable microservice architecture with App Engine and Cloud Run, to manage these operations. The service streamlines Placements(YouTube Channel and Video) targeting data for validation, processing, and GCP integration, notifying the user via email in case of failure.
 
 ## Description
 This solution is designed to handle more than 10K placements targeting(upto 19K) options to multiple Ad Groups SDF (Structured Data File) bulk uploads for DV360 campaigns. Users can select one or multiple ad groups and update placements targeting in bulk. The backend creates a job ID based on the number of placements added and notifies the user via the UI. The system leverages Google Cloud Tasks to trigger a Cloud Run service, which processes SDF files and interacts with Google Cloud Storage, Firestore, and BigQuery to upload it on DV360 platform using the SDF upload API. Notification mechanisms triggered via email service to inform users in case of job failures, quota issues, and completion status.
@@ -45,9 +50,7 @@ This solution is designed to handle more than 10K placements targeting(upto 19K)
 - Required Python packages (see `requirements.txt`)
 - If using private resources, ensure proper VPC and network permissions for Cloud Run and related services.
 
-## Deployment Steps
-## Required IAM Roles
-
+### Required IAM Roles
 The service account used for Cloud Run needs the following IAM roles:
 - Cloud Datastore User
 - Service Account Token Creator
@@ -59,7 +62,7 @@ The service account used for Cloud Run needs the following IAM roles:
 
 These roles ensure the service can access Firestore, invoke Cloud Run, interact with BigQuery, enqueue tasks, manage storage objects, and access secrets securely.
 
-## Sample Dockerfile
+### Sample Dockerfile
 
 Below is a sample Dockerfile for deploying the Cloud Run service:
 ```dockerfile
@@ -166,8 +169,8 @@ Update the deployed service with these specifications:
    - Ensure Cloud Tasks queue is created and configured to trigger the Cloud Run endpoint. 
 
 9. **One-Time Infrastructure Setup**
-   - **Cloud Tasks Queue**: Create and configure the queue to trigger the Cloud Run endpoint. See [Cloudrun-Service/setup_tasks.py](Cloudrun-Service/setup_tasks.py) for an example Python script.
-   - **Big Query Table Creation**: Create BigQuery table to keep track of SDF count per advertiser level. See [Cloudrun-Service/setup_tasks.py](Cloudrun-Service/setup_tasks.py) for an example Python script.
+   - **Cloud Tasks Queue**: Create and configure the queue to trigger the Cloud Run endpoint. See [setup_tasks.py](setup_tasks.py) for an example Python script.
+   - **Big Query Table Creation**: Create BigQuery table to keep track of SDF count per advertiser level. See [setup_tasks.py](setup_tasks.py) for an example Python script.
    - **Cloud Storage Bucket**: Create a bucket in Google Cloud Console and configure a lifecycle rule to delete objects older than 1 day.
    - **Firestore Collection**: Let the application create the `sdf_jobs` collection programmatically. After creation, configure a TTL policy on the `expireAt` field. Do not create the collection manually.
 
@@ -177,9 +180,7 @@ Update the deployed service with these specifications:
 11. **Test the service**
    - Upload an SDF file and monitor logs and notifications for job status.
 
-## Support
-
-## Email Notification (Optional)
+### Email Notification (Optional)
 
 Most users are notified by email about the status of their DV360 file uploads automatically.
 To enable custom notifications, you can set up email delivery using the SendGrid Email API.
@@ -225,6 +226,28 @@ Refer to the [SendGrid setup guide](https://sendgrid.com/en-us) and configure th
 For issues and questions:
 - Check Cloud Logging for detailed error messages
 - Review Firestore job status collection
----
 
+## SDF Cloning
+
+The SDF cloning feature lets users replicate (clone) an existing campaign and its associated objects — Insertion Orders (IOs), Line Items, Ad Groups, Ads, and targeting settings — and adapt them for a new deployment. The cloned data is treated as a fresh campaign creation request so users can modify fields, change names, or create new IOs/Line Items/Ad Groups/Ads before generation.
+
+- Cloned campaigns are treated as brand-new campaign creation requests; default IDs are not reused.
+- Campaign names must be unique within the advertiser account. The tool will warn on duplicates and require a new name.
+- When creating a new IO using existing settings, the IO name will be reset (user-editable) and the IO status will default to "draft".
+- Any field the user edits in the UI should be validated on submit; invalid values are rejected with helpful error messages.
+
+- The tool validates required fields, numeric ranges, and targeting formats before generating the SDF files.
+- Output: one or more CSV files matching DV360 SDF format, packaged into a zip file for download.
+- The user extracts the zip and uploads the CSVs to DV360 via its SDF upload tool. 
+
+
+## Telemetry Solution (Optional)
+
+The DV360 Telemetry Solution automates the recording and transmission of post-launch data from client environments to a Google dashboard, providing insights into performance, business metrics, and feature usage.
+
+See [Telemetry Solution Details](DV360-Telemetry/README.md) for full architecture, setup, and deployment instructions.
+
+Important: this repository uses several third-party libraries (including one commercial dependency). See [THIRD_PARTY.md](THIRD_PARTY.md) for licensing and installation notes.
+
+---
 
